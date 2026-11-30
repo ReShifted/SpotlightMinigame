@@ -28,6 +28,7 @@ public class PlayerEliminationManager : MonoBehaviour
     {
         players = new List<TempBenPlayerboolcheck>(FindObjectsByType<TempBenPlayerboolcheck>(FindObjectsSortMode.None));
         spotlights = new List<GameObject>(GameObject.FindGameObjectsWithTag("Spotlight"));
+        
     }
 
     private void Update()
@@ -99,13 +100,14 @@ public class PlayerEliminationManager : MonoBehaviour
             {
                 spotlightManager.SpawnSpotlights(players.Count);
                 spotlights = new List<GameObject>(GameObject.FindGameObjectsWithTag("Spotlight"));
+                LoadNextLevel.LoadRandomLevel();
             }
             else if (players.Count == 1)
             {
                 Debug.Log($"{players[0].name} wins the game!");
                 SceneManager.LoadScene("Win scene");
             }
-            LoadNextLevel.LoadRandomLevel();
+            
         }
     }
     private IEnumerator RoundIntermission()

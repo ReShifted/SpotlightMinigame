@@ -171,5 +171,7 @@ MonoBehaviour:
   currentTime: 5
   safeStart: 3
   safecurrent: 0
+  countDownToReshuffleStart: 7
+  countDownToReshuffleCurrent: 0
   moving: 1
   claimed: 0
