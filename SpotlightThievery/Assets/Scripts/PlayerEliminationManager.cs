@@ -7,13 +7,14 @@ public class PlayerEliminationManager : MonoBehaviour
     public List<TempBenPlayerboolcheck> players = new List<TempBenPlayerboolcheck>();
     public List<GameObject> spotlights = new List<GameObject>();
     private SpotlightManager spotlightManager;
-
+    private LoadNextLevel LoadNextLevel;
     [SerializeField] private int claimed;
     public bool AllSpotlightsClaimed = false;
 
     private void Start()
     {
         spotlightManager = FindAnyObjectByType<SpotlightManager>();
+        LoadNextLevel = FindAnyObjectByType<LoadNextLevel>();
         RefreshLists();
     }
 
@@ -89,5 +90,6 @@ public class PlayerEliminationManager : MonoBehaviour
             Debug.Log($"{players[0].name} wins the game!");
             SceneManager.LoadScene("Win scene");
         }
+        LoadNextLevel.LoadRandomLevel();
     }
 }
