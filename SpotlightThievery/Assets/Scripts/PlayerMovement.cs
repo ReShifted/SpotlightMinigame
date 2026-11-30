@@ -7,6 +7,8 @@ using UnityEngine.InputSystem.Utilities;
 public class PlayerMovement : MonoBehaviour
 {
     public float speed = 5f;
+    [SerializeField] public float slowDownSpeed = 2f;
+    [SerializeField] public float defaultSpeed = 5f;
     public InputActionReference moveActionReference;
     public InputActionReference HammerSmashReference;
 
@@ -75,7 +77,11 @@ public class PlayerMovement : MonoBehaviour
                 stunImmuneTimer = stunImmuneDuration;
             }
 
-            return;
+            speed = slowDownSpeed;
+        }
+        else
+        {
+            speed = defaultSpeed;
         }
 
         if (stunImmuneTimer > 0f)
