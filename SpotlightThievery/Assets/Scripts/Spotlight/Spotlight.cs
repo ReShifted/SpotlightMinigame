@@ -11,6 +11,8 @@ public class Spotlight : MonoBehaviour
     [SerializeField] private float currentTime = 5f;
     [SerializeField] private float safeStart = 3f;
     [SerializeField] private float safecurrent;
+    [SerializeField] private float countDownToReshuffleStart;
+    [SerializeField] private float countDownToReshuffleCurrent;
 
     private TempBenPlayerboolcheck playercheck;
     private PlayerEliminationManager elimination;
@@ -41,7 +43,7 @@ public class Spotlight : MonoBehaviour
         elimination = FindAnyObjectByType<PlayerEliminationManager>();
         currentPosition = transform.position;
         safecurrent = safeStart;
-
+        countDownToReshuffleCurrent = countDownToReshuffleStart;
         movementCoroutine = StartCoroutine(GetNewPosition());
         StartCoroutine(CountDownToStop());
     }
@@ -84,7 +86,7 @@ public class Spotlight : MonoBehaviour
         }
         moving = false;
 
-        // If 1 player is already standing inside when the spotlight stops, start claiming immediately
+        StartCoroutine(CountDownToReshuffle());
         CheckClaimCondition();
     }
 
@@ -106,6 +108,18 @@ public class Spotlight : MonoBehaviour
             {
                 elimination.AddClaimed(1);
             }
+        }
+    }
+    private IEnumerator CountDownToReshuffle()
+    {
+        if(currentTime <= 0f)
+        {
+            countDownToReshuffleCurrent = -Time.deltaTime;
+            yield return null;
+        }
+        if(countDownToReshuffleCurrent <= 0)
+        {
+            currentTime = 3f;
         }
     }
 
