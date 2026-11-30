@@ -21,10 +21,7 @@ public class LoadNextLevel : MonoBehaviour
     {
         
     }
-    private void GetRandomLevel()
-    {
-        loadLevel = Random.Range(0, 4);
-    }
+
     public void LoadRandomLevel()
     {
         loadLevel = Random.Range(0, 4);

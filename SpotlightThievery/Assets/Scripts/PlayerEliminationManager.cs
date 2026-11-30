@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -10,9 +11,14 @@ public class PlayerEliminationManager : MonoBehaviour
     private LoadNextLevel LoadNextLevel;
     [SerializeField] private int claimed;
     public bool AllSpotlightsClaimed = false;
+    [SerializeField] private GameObject RoundIntermissionUI;
+    [SerializeField] private float StartRoundIntermissionTimer;
+    [SerializeField] private float CurrentRoundIntermissionTimer;
+    private bool RoundIntermissionBool = false;
 
     private void Start()
     {
+        CurrentRoundIntermissionTimer = StartRoundIntermissionTimer;
         spotlightManager = FindAnyObjectByType<SpotlightManager>();
         LoadNextLevel = FindAnyObjectByType<LoadNextLevel>();
         RefreshLists();
@@ -33,6 +39,8 @@ public class PlayerEliminationManager : MonoBehaviour
         if (spotlights.Count > 0 && claimed >= spotlights.Count && !AllSpotlightsClaimed)
         {
             AllSpotlightsClaimed = true;
+            RoundIntermissionBool = true;
+            StartCoroutine(RoundIntermission());
             EndRound();
         }
     }
@@ -44,52 +52,74 @@ public class PlayerEliminationManager : MonoBehaviour
 
     private void EndRound()
     {
-        for (int i = players.Count - 1; i >= 0; i--)
+        if (RoundIntermissionBool)
         {
-            TempBenPlayerboolcheck player = players[i];
-
-            if (player == null)
+            RoundIntermissionUI.SetActive(true);
+        }
+        if (RoundIntermissionBool == false)
+        {
+            RoundIntermissionUI.SetActive(false);
+            for (int i = players.Count - 1; i >= 0; i--)
             {
-                players.RemoveAt(i);
-                continue;
+                TempBenPlayerboolcheck player = players[i];
+
+                if (player == null)
+                {
+                    players.RemoveAt(i);
+                    continue;
+                }
+
+                if (!player.safeForNextRound)
+                {
+                    Destroy(player.gameObject);
+                    players.RemoveAt(i);
+                }
+                else
+                {
+                    player.safeForNextRound = false;
+                    player.insideSpotlight = false;
+                }
             }
 
-            if (!player.safeForNextRound)
+            foreach (GameObject spotlight in spotlights)
             {
-                Destroy(player.gameObject);
-                players.RemoveAt(i);
+                if (spotlight != null)
+                {
+
+                    spotlight.tag = "Untagged";
+                    Destroy(spotlight);
+                }
             }
-            else
+            spotlights.Clear();
+
+            claimed = 0;
+            AllSpotlightsClaimed = false;
+
+            if (players.Count > 1 && spotlightManager != null)
             {
-                player.safeForNextRound = false;
-                player.insideSpotlight = false;
+                spotlightManager.SpawnSpotlights(players.Count);
+                spotlights = new List<GameObject>(GameObject.FindGameObjectsWithTag("Spotlight"));
             }
-        }
-
-        foreach (GameObject spotlight in spotlights)
-        {
-            if (spotlight != null)
+            else if (players.Count == 1)
             {
-
-                spotlight.tag = "Untagged";
-                Destroy(spotlight);
+                Debug.Log($"{players[0].name} wins the game!");
+                SceneManager.LoadScene("Win scene");
             }
+            LoadNextLevel.LoadRandomLevel();
         }
-        spotlights.Clear();
-
-        claimed = 0;
-        AllSpotlightsClaimed = false;
-
-        if (players.Count > 1 && spotlightManager != null)
+    }
+    private IEnumerator RoundIntermission()
+    {
+    while(CurrentRoundIntermissionTimer >= 0)
         {
-            spotlightManager.SpawnSpotlights(players.Count);
-            spotlights = new List<GameObject>(GameObject.FindGameObjectsWithTag("Spotlight"));
+            CurrentRoundIntermissionTimer -= Time.deltaTime;
+            yield return null;
         }
-        else if (players.Count == 1)
+    if (CurrentRoundIntermissionTimer <= 0)
         {
-            Debug.Log($"{players[0].name} wins the game!");
-            SceneManager.LoadScene("Win scene");
+            RoundIntermissionBool = false;
+            EndRound();
+            CurrentRoundIntermissionTimer = StartRoundIntermissionTimer;
         }
-        LoadNextLevel.LoadRandomLevel();
     }
 }
