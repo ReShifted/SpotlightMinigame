@@ -11,9 +11,14 @@ public class Spotlight : MonoBehaviour
     [SerializeField] private float currentTime = 5f;
     [SerializeField] private float safeStart = 3f;
     [SerializeField] private float safecurrent;
+    [SerializeField] private float countDownToReshuffleStart = 5f;
+    [SerializeField] private float countDownToReshuffleCurrent;
+
+    public Vector3 TargetPosition => targetPosition;
 
     private TempBenPlayerboolcheck playercheck;
     private PlayerEliminationManager elimination;
+    private SpotlightManager manager;
     private Coroutine movementCoroutine;
     private Coroutine safeCoroutine;
 
@@ -36,11 +41,22 @@ public class Spotlight : MonoBehaviour
         }
     }
 
+    public void Initialize(SpotlightManager spotlightManager)
+    {
+        manager = spotlightManager;
+    }
+
     private void Start()
     {
+        if (manager == null)
+        {
+            manager = FindAnyObjectByType<SpotlightManager>();
+        }
+
         elimination = FindAnyObjectByType<PlayerEliminationManager>();
         currentPosition = transform.position;
         safecurrent = safeStart;
+        countDownToReshuffleCurrent = countDownToReshuffleStart;
 
         movementCoroutine = StartCoroutine(GetNewPosition());
         StartCoroutine(CountDownToStop());
@@ -59,7 +75,14 @@ public class Spotlight : MonoBehaviour
     {
         while (floor != null)
         {
-            targetPosition = RandomPointInBounds(floor.bounds) + Vector3.up * 8f;
+            if (manager != null)
+            {
+                targetPosition = manager.GetValidTargetPosition(this);
+            }
+            else
+            {
+                targetPosition = RandomPointInBounds(floor.bounds) + Vector3.up * 8f;
+            }
 
             while (Vector3.Distance(currentPosition, targetPosition) > 0.01f)
             {
@@ -81,16 +104,17 @@ public class Spotlight : MonoBehaviour
         if (movementCoroutine != null)
         {
             StopCoroutine(movementCoroutine);
+            movementCoroutine = null;
         }
         moving = false;
 
-        // If 1 player is already standing inside when the spotlight stops, start claiming immediately
+        StartCoroutine(CountDownToReshuffle());
         CheckClaimCondition();
     }
 
     private IEnumerator CountDownToSafe()
     {
-        while (playercheck != null && safecurrent > 0f && !moving && !claimed && players.Count == 1 && playercheck.insideSpotlight)
+        while (playercheck != null && safecurrent > 0f && !moving && !claimed && players.Count == 1 && playercheck.insideSpotlight && !playercheck.safeForNextRound)
         {
             safecurrent -= Time.deltaTime;
             yield return null;
@@ -98,7 +122,7 @@ public class Spotlight : MonoBehaviour
 
         safeCoroutine = null;
 
-        if (playercheck != null && safecurrent <= 0f && players.Count == 1 && !claimed)
+        if (playercheck != null && safecurrent <= 0f && players.Count == 1 && !claimed && !playercheck.safeForNextRound)
         {
             claimed = true;
             playercheck.SetInsideSpotlight(true);
@@ -109,11 +133,41 @@ public class Spotlight : MonoBehaviour
         }
     }
 
+    private IEnumerator CountDownToReshuffle()
+    {
+        if (claimed) yield break;
+
+        countDownToReshuffleCurrent = countDownToReshuffleStart;
+
+        while (countDownToReshuffleCurrent > 0f)
+        {
+            if (claimed) yield break;
+
+            countDownToReshuffleCurrent -= Time.deltaTime;
+            yield return null;
+        }
+
+        if (claimed) yield break;
+
+
+        if (safeCoroutine != null)
+        {
+            StopCoroutine(safeCoroutine);
+            safeCoroutine = null;
+        }
+        safecurrent = safeStart;
+
+        currentTime = 3f;
+        moving = true;
+        movementCoroutine = StartCoroutine(GetNewPosition());
+        StartCoroutine(CountDownToStop());
+    }
+
     private void CheckClaimCondition()
     {
         if (moving || claimed) return;
 
-        if (players.Count == 1)
+        if (players.Count == 1 && !players[0].safeForNextRound)
         {
             playercheck = players[0];
             if (safeCoroutine == null)
