@@ -329,6 +329,7 @@ MonoBehaviour:
   LevelTwo: {fileID: 753929047}
   LevelThree: {fileID: 488651419}
   LevelFour: {fileID: 1319261649}
+  levelNameText: {fileID: 654443690}
   currentLevel: 1
 --- !u!1001 &190383835
 PrefabInstance:

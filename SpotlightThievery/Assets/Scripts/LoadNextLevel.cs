@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class LoadNextLevel : MonoBehaviour
@@ -7,21 +8,18 @@ public class LoadNextLevel : MonoBehaviour
     [SerializeField] private GameObject LevelTwo;
     [SerializeField] private GameObject LevelThree;
     [SerializeField] private GameObject LevelFour;
+    [SerializeField] private TMP_Text levelNameText;
 
+    private string LevelName;
     public int currentLevel;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    private void Start()
     {
         LevelOne.SetActive(true);
         LevelTwo.SetActive(false);
         LevelThree.SetActive(false);
         LevelFour.SetActive(false);
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
         
     }
 
@@ -53,8 +51,19 @@ public class LoadNextLevel : MonoBehaviour
                 break;
         }
     }
+    private void Update()
+    {
+        UpdateLevelName();
+    }
     public void Level(int level)
     {
-        currentLevel += level; 
+        currentLevel += level;
+        UpdateLevelName();
+    }
+
+    private void UpdateLevelName()
+    {
+        LevelName = currentLevel.ToString();
+        levelNameText.text = $"Round: {LevelName}";
     }
 }
