@@ -2705,7 +2705,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpotlightManager
   spotlightPrefab: {fileID: 1513869553321601793, guid: cf7dfbea8e99f464fa054a798e36b52a, type: 3}
   floor: {fileID: 607624097}
-  minDistanceBetweenSpotlights: 5
+  minDistanceBetweenSpotlights: 8
   activeSpotlights: []
 --- !u!4 &838609092
 Transform:
