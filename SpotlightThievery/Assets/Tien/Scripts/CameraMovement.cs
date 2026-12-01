@@ -40,8 +40,9 @@ public class CameraMovement : MonoBehaviour
     void Update()
     {
         targetPosition = (player_1.transform.position + player_2.transform.position + player_3.transform.position + player_4.transform.position) / 4f;
-        targetCameraView = new Vector3(targetPosition.x + cameraPositionX , targetPosition.y + cameraPositionY, targetPosition.z + cameraPositionZ);
-        gameObject.transform.position = Vector3.Lerp(gameObject.transform.position, targetCameraView, Time.deltaTime);
+        targetCameraView = new Vector3(targetPosition.x + cameraPositionX ,gameObject.transform.position.y, targetPosition.z + cameraPositionZ);
+        gameObject.transform.position = Vector3.Lerp(gameObject.transform.position, targetCameraView, Time.deltaTime * 3);
+
         camera.transform.rotation = Quaternion.Euler(cameraCurrentRotationX + cameraRotationX, cameraCurrentRotationY + cameraRotationY, cameraCurrentRotationZ + cameraRotationZ);
     }
 }
