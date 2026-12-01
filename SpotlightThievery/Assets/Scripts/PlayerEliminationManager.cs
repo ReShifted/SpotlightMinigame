@@ -26,14 +26,15 @@ public class PlayerEliminationManager : MonoBehaviour
 
     public void RefreshLists()
     {
-        players = new List<TempBenPlayerboolcheck>(FindObjectsByType<TempBenPlayerboolcheck>(FindObjectsSortMode.None));
-        spotlights = new List<GameObject>(GameObject.FindGameObjectsWithTag("Spotlight"));
-        
+        players = new List<TempBenPlayerboolcheck>(
+            FindObjectsByType<TempBenPlayerboolcheck>(FindObjectsSortMode.None));
+
+        spotlights = new List<GameObject>(
+            GameObject.FindGameObjectsWithTag("Spotlight"));
     }
 
     private void Update()
     {
-
         players.RemoveAll(p => p == null);
         spotlights.RemoveAll(s => s == null);
 
@@ -41,6 +42,7 @@ public class PlayerEliminationManager : MonoBehaviour
         {
             AllSpotlightsClaimed = true;
             RoundIntermissionBool = true;
+
             StartCoroutine(RoundIntermission());
             EndRound();
         }
@@ -57,9 +59,11 @@ public class PlayerEliminationManager : MonoBehaviour
         {
             RoundIntermissionUI.SetActive(true);
         }
-        if (RoundIntermissionBool == false)
+
+        if (!RoundIntermissionBool)
         {
             RoundIntermissionUI.SetActive(false);
+
             for (int i = players.Count - 1; i >= 0; i--)
             {
                 TempBenPlayerboolcheck player = players[i];
@@ -86,20 +90,22 @@ public class PlayerEliminationManager : MonoBehaviour
             {
                 if (spotlight != null)
                 {
-
                     spotlight.tag = "Untagged";
                     Destroy(spotlight);
                 }
             }
-            spotlights.Clear();
 
+            spotlights.Clear();
             claimed = 0;
             AllSpotlightsClaimed = false;
 
             if (players.Count > 1 && spotlightManager != null)
             {
+                LoadNextLevel.currentLevel++;
                 spotlightManager.SpawnSpotlights(players.Count);
-                spotlights = new List<GameObject>(GameObject.FindGameObjectsWithTag("Spotlight"));
+                spotlights = new List<GameObject>(
+                    GameObject.FindGameObjectsWithTag("Spotlight"));
+
                 LoadNextLevel.LoadRandomLevel();
             }
             else if (players.Count == 1)
@@ -107,17 +113,18 @@ public class PlayerEliminationManager : MonoBehaviour
                 Debug.Log($"{players[0].name} wins the game!");
                 SceneManager.LoadScene("Win scene");
             }
-            
         }
     }
+
     private IEnumerator RoundIntermission()
     {
-    while(CurrentRoundIntermissionTimer >= 0)
+        while (CurrentRoundIntermissionTimer >= 0)
         {
             CurrentRoundIntermissionTimer -= Time.deltaTime;
             yield return null;
         }
-    if (CurrentRoundIntermissionTimer <= 0)
+
+        if (CurrentRoundIntermissionTimer <= 0)
         {
             RoundIntermissionBool = false;
             EndRound();

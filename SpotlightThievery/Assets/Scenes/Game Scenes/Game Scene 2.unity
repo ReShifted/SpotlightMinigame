@@ -329,6 +329,7 @@ MonoBehaviour:
   LevelTwo: {fileID: 753929047}
   LevelThree: {fileID: 488651419}
   LevelFour: {fileID: 1319261649}
+  currentLevel: 1
 --- !u!1001 &190383835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3948,6 +3949,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   speed: 9
+  slowDownSpeed: 2
+  defaultSpeed: 5
   moveActionReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   HammerSmashReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   isStunned: 0

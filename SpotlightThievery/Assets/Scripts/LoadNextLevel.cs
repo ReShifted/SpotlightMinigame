@@ -7,6 +7,9 @@ public class LoadNextLevel : MonoBehaviour
     [SerializeField] private GameObject LevelTwo;
     [SerializeField] private GameObject LevelThree;
     [SerializeField] private GameObject LevelFour;
+
+    public int currentLevel;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -49,5 +52,9 @@ public class LoadNextLevel : MonoBehaviour
                 LevelFour.SetActive(true);
                 break;
         }
+    }
+    public void Level(int level)
+    {
+        currentLevel += level; 
     }
 }
