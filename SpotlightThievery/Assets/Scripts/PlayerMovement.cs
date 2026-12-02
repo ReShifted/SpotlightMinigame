@@ -74,14 +74,15 @@ public class PlayerMovement : MonoBehaviour
         if (isStunned)
         {
             stunTimer -= Time.fixedDeltaTime;
-
+            speed = slowDownSpeed;
             if (stunTimer <= 0f)
             {
                 isStunned = false;
                 stunImmuneTimer = stunImmuneDuration;
             }
 
-            speed = slowDownSpeed;
+            return;
+            //speed = slowDownSpeed;
         }
         else
         {
