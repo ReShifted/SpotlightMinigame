@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
 {
     public float speed = 5f;
     [SerializeField] public float slowDownSpeed = 2f;
-    [SerializeField] public float defaultSpeed = 5f;
+    [SerializeField] public float defaultSpeed = 7f;
     public InputActionReference moveActionReference;
     public InputActionReference HammerSmashReference;
 
@@ -111,11 +111,26 @@ public class PlayerMovement : MonoBehaviour
     {
         if (hammerSmashAction.WasPressedThisFrame())
         {
-            Debug.Log(gameObject.name + " Attack: " +hammerSmashAction.activeControl?.device.displayName);
+            Debug.Log(gameObject.name + " Attack: " + hammerSmashAction.activeControl?.device.displayName);
             HammerAttack();
         }
-    }
 
+        if (GetComponent<TempBenPlayerboolcheck>().safeForNextRound)
+        {
+            speed = 0f;
+            defaultSpeed = 0f;
+            isStunned = false;
+            stunImmuneTimer = Mathf.Infinity;
+
+            rb.constraints = RigidbodyConstraints.FreezeAll;
+        } // if the player isn't safe for the next round, then unfreeze the player and set the speed back to default
+        else
+        {
+            rb.constraints = RigidbodyConstraints.FreezeRotation;
+            defaultSpeed = 5f;
+            stunImmuneTimer = 0f;
+        }
+    }
     public void Stun()
     {
         if (!isStunned && stunImmuneTimer <= 0f)
