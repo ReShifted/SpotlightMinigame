@@ -76,7 +76,7 @@ public class PlayerEliminationManager : MonoBehaviour
 
                 if (!player.safeForNextRound)
                 {
-                    Destroy(player.gameObject);
+                    player.Eliminate();
                     players.RemoveAt(i);
                 }
                 else
