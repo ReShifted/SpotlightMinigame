@@ -1,4 +1,3 @@
-
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,7 +12,7 @@ public class PlayerMovement : MonoBehaviour
     public InputActionReference HammerSmashReference;
 
     private InputActionAsset inputAsset; // this player's own copy of the asset
-    private InputAction moveAction;      // the Move action inside that copy
+    public InputAction moveAction;      // the Move action inside that copy
     private InputAction hammerSmashAction; // the HammerSmash action inside that copy
     private Rigidbody rb;
 
@@ -25,6 +24,9 @@ public class PlayerMovement : MonoBehaviour
 
     private attack_hammer attack;
     private PickItemUp item;
+
+    //animation
+    Animator anim;
 
     private void Awake()
     {
@@ -39,6 +41,8 @@ public class PlayerMovement : MonoBehaviour
         inputAsset.devices = new ReadOnlyArray<InputDevice>(new InputDevice[0]);
         attack = GetComponent<attack_hammer>();
         item = GetComponent<PickItemUp>();
+
+        anim = GetComponent<Animator>();
 
 
     }
@@ -93,10 +97,16 @@ public class PlayerMovement : MonoBehaviour
         Vector3 movement = new Vector3(input.x, 0f, input.y);
         if (movement.magnitude > 1f)
         {
+            
             movement.Normalize();
+
+            
         }
 
-        Vector3 velocity = movement * speed;
+
+
+
+            Vector3 velocity = movement * speed;
         rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
 
         if (movement.sqrMagnitude > 0.01f)
