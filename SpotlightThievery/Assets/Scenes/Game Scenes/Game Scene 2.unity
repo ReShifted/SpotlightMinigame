@@ -2483,7 +2483,7 @@ PrefabInstance:
       objectReference: {fileID: 7166520860159055239}
     - target: {fileID: 3310626229229263220, guid: f36a3649a66dd2449bef5c836ad3b628, type: 3}
       propertyPath: cameraPositionZ
-      value: -12
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 3310626229229263220, guid: f36a3649a66dd2449bef5c836ad3b628, type: 3}
       propertyPath: cameraRotationX
@@ -5025,6 +5025,15 @@ MonoBehaviour:
   defaultSpeed: 8
   moveActionReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   HammerSmashReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  moveAction:
+    m_Name: Move
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 9fe5082f-a59c-47bd-8992-bba272b3b105
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   isStunned: 0
   stunDuration: 2
 --- !u!23 &1127677276247844770
@@ -5140,6 +5149,15 @@ MonoBehaviour:
   defaultSpeed: 8
   moveActionReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   HammerSmashReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  moveAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: c9099a7e-9222-4f8a-9bea-162d3249e42b
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   isStunned: 0
   stunDuration: 2
 --- !u!4 &1366713800977356003
@@ -5379,6 +5397,15 @@ MonoBehaviour:
   defaultSpeed: 8
   moveActionReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   HammerSmashReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  moveAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 2580d237-928a-4e3f-b750-0f2d508b7773
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   isStunned: 0
   stunDuration: 2
 --- !u!1 &1820979017426233549
@@ -7114,6 +7141,8 @@ GameObject:
   - component: {fileID: 8917437313516565207}
   - component: {fileID: 1601628105243068532}
   - component: {fileID: 5958814910984838777}
+  - component: {fileID: 9116048714996936435}
+  - component: {fileID: 9116048714996936436}
   m_Layer: 0
   m_Name: Player1
   m_TagString: Player
@@ -8499,6 +8528,15 @@ MonoBehaviour:
   defaultSpeed: 8
   moveActionReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   HammerSmashReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  moveAction:
+    m_Name: 
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 684f109a-cc24-4273-9479-03f5f3cd1441
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
   isStunned: 0
   stunDuration: 2
 --- !u!1 &8501297507994171393
@@ -8793,6 +8831,40 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &9116048714996936435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6047877948508109965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1da770ac9d44e5b4d93128900ae4fcac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Walking_anim
+--- !u!95 &9116048714996936436
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6047877948508109965}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9091d972360c0bb4786564794a43391d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &9146322068405795743
 Transform:
   m_ObjectHideFlags: 0
