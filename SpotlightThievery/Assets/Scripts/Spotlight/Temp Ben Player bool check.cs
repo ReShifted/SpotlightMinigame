@@ -4,23 +4,25 @@ public class TempBenPlayerboolcheck : MonoBehaviour
 {
     public bool safeForNextRound;
     public bool insideSpotlight;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public bool isEliminated;
+
     void Start()
     {
-        safeForNextRound = false; 
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        safeForNextRound = false;
     }
 
     public void SetInsideSpotlight(bool value)
     {
+        if (isEliminated) return;
         insideSpotlight = value;
         safeForNextRound = value;
     }
-    
+
+    public void Eliminate()
+    {
+        isEliminated = true;
+        safeForNextRound = false;
+        insideSpotlight = false;
+        gameObject.SetActive(false);
+    }
 }

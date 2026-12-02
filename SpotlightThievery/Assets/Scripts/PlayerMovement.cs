@@ -12,9 +12,9 @@ public class PlayerMovement : MonoBehaviour
     public InputActionReference moveActionReference;
     public InputActionReference HammerSmashReference;
 
-    private InputActionAsset inputAsset; // this player's own copy of the asset
-    private InputAction moveAction;      // the Move action inside that copy
-    private InputAction hammerSmashAction; // the HammerSmash action inside that copy
+    private InputActionAsset inputAsset;
+    private InputAction moveAction;
+    private InputAction hammerSmashAction;
     private Rigidbody rb;
 
     public bool isStunned = false;
