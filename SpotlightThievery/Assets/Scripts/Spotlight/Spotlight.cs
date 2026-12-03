@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 
 public class Spotlight : MonoBehaviour
-{
+{      
     public List<TempBenPlayerboolcheck> players = new List<TempBenPlayerboolcheck>();
     [SerializeField] private Vector3 targetPosition;
     [SerializeField] private Vector3 currentPosition;
@@ -30,6 +30,7 @@ public class Spotlight : MonoBehaviour
 
     private void Awake()
     {
+        
         GameObject floorObject = GameObject.FindWithTag("Floor");
         if (floorObject != null)
         {
@@ -44,6 +45,7 @@ public class Spotlight : MonoBehaviour
 
     public void Initialize(SpotlightManager spotlightManager)
     {
+        
         manager = spotlightManager;
     }
 
