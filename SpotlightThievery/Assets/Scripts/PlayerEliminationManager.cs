@@ -56,11 +56,15 @@ public class PlayerEliminationManager : MonoBehaviour
 
     private void EndRound()
     {
-        if (RoundIntermissionBool)
+        
+        if (RoundIntermissionBool && players.Count > 2 )
         {
             RoundIntermissionUI.SetActive(true);
         }
-
+        else
+        {
+            RoundIntermissionUI.SetActive(false);
+        }
         if (!RoundIntermissionBool)
         {
             RoundIntermissionUI.SetActive(false);
