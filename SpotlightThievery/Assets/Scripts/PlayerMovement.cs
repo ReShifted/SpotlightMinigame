@@ -22,6 +22,9 @@ public class PlayerMovement : MonoBehaviour
     private float stunImmuneDuration = 3f;
     private float stunImmuneTimer = 0f;
 
+    public AudioSource stunAudioSource;
+    public AudioClip stunClip;
+
     private attack_hammer attack;
     private PickItemUp item;
 
@@ -148,6 +151,9 @@ public class PlayerMovement : MonoBehaviour
         {
             isStunned = true;
             stunTimer = stunDuration;
+
+            if (stunAudioSource != null && stunClip != null)
+                stunAudioSource.PlayOneShot(stunClip);
         }
     }
     private void HammerAttack()
