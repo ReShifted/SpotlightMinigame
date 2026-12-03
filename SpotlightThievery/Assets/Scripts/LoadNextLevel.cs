@@ -61,7 +61,7 @@ public class LoadNextLevel : MonoBehaviour
         UpdateLevelName();
     }
 
-    private void UpdateLevelName()
+    public void UpdateLevelName()
     {
         LevelName = currentLevel.ToString();
         levelNameText.text = $"Round: {LevelName}";

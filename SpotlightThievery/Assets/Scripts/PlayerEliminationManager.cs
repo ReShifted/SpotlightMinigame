@@ -45,6 +45,7 @@ public class PlayerEliminationManager : MonoBehaviour
 
             StartCoroutine(RoundIntermission());
             EndRound();
+            LoadNextLevel.UpdateLevelName();
         }
     }
 
