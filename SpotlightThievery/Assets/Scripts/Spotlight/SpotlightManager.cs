@@ -15,10 +15,14 @@ public class SpotlightManager : MonoBehaviour
         {
             floorCollider = floor.GetComponent<Collider>();
         }
+        
+    }
+    private void Start()
+    {
         GameObject[] initialPlayers = GameObject.FindGameObjectsWithTag("Player");
         SpawnSpotlights(initialPlayers.Length);
-    }
 
+    }
     public void SpawnSpotlights(int activePlayerCount)
     {
 
