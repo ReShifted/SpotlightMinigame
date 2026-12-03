@@ -21,7 +21,7 @@ public class PlayerEliminationManager : MonoBehaviour
         CurrentRoundIntermissionTimer = StartRoundIntermissionTimer;
         spotlightManager = FindAnyObjectByType<SpotlightManager>();
         LoadNextLevel = FindAnyObjectByType<LoadNextLevel>();
-        RefreshLists();
+        
     }
 
     public void RefreshLists()
