@@ -10,7 +10,26 @@ public class ColorSelectManager : MonoBehaviour
     [SerializeField] private string[] colorNames = { "Red", "Blue", "Yellow", "Green" };
     [SerializeField] private string gameScene;
 
+    public InputActionReference StartGameButton;
+
     private Dictionary<InputDevice, int> cursors = new Dictionary<InputDevice, int>();
+    public TextMeshProUGUI startButtonText;
+
+    private void OnEnable()
+    {
+        if (StartGameButton != null)
+        {
+            StartGameButton.action.Enable();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (StartGameButton != null)
+        {
+            StartGameButton.action.Disable();
+        }
+    }
 
     private void Start()
     {
@@ -20,6 +39,14 @@ public class ColorSelectManager : MonoBehaviour
 
     private void Update()
     {
+        if (StartGameButton != null)
+        {
+            if (StartGameButton.action.WasPressedThisFrame())
+            {
+                StartGame();
+            }
+        }
+
         foreach (Gamepad pad in Gamepad.all)
         {
             if (pad.dpad.left.wasPressedThisFrame) Move(pad, -1);
@@ -50,6 +77,19 @@ public class ColorSelectManager : MonoBehaviour
             return cursors[device];
         }
         return 0;
+    }
+
+    private int CountPlayers()
+    {
+        int count = 0;
+        for (int i = 0; i < PlayerSelectionData.SlotCount; i++)
+        {
+            if (PlayerSelectionData.IsTaken(i))
+            {
+                count = count + 1;
+            }
+        }
+        return count;
     }
 
     private void Move(InputDevice device, int direction)
@@ -94,13 +134,27 @@ public class ColorSelectManager : MonoBehaviour
             }
             slotLabels[i].text = text;
         }
+
+        UpdateStartButtonText();
     }
 
     public void StartGame()
     {
-        if (PlayerSelectionData.HasAnySelection())
+        if (CountPlayers() >= 2)
         {
             SceneManager.LoadScene(gameScene);
+        }
+    }
+
+    public void UpdateStartButtonText()
+    {
+        if (CountPlayers() < 2)
+        {
+            startButtonText.text = "Waiting for more players...";
+        }
+        else
+        {
+            startButtonText.text = "Start";
         }
     }
 }
