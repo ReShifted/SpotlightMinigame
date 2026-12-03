@@ -18,9 +18,7 @@ public class LoadNextLevel : MonoBehaviour
         LevelOne.SetActive(true);
         LevelTwo.SetActive(false);
         LevelThree.SetActive(false);
-        LevelFour.SetActive(false);
-
-        
+        LevelFour.SetActive(false); 
     }
 
     public void LoadRandomLevel()

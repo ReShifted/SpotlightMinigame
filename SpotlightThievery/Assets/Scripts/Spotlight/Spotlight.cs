@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Spotlight : MonoBehaviour
@@ -13,7 +14,7 @@ public class Spotlight : MonoBehaviour
     [SerializeField] private float safecurrent;
     [SerializeField] private float countDownToReshuffleStart = 5f;
     [SerializeField] private float countDownToReshuffleCurrent;
-
+    [SerializeField] private TMP_Text safeUI;
     public Vector3 TargetPosition => targetPosition;
 
     private TempBenPlayerboolcheck playercheck;
@@ -51,6 +52,7 @@ public class Spotlight : MonoBehaviour
         if (manager == null)
         {
             manager = FindAnyObjectByType<SpotlightManager>();
+            safeUI.enabled = false;
         }
 
         elimination = FindAnyObjectByType<PlayerEliminationManager>();
@@ -60,6 +62,13 @@ public class Spotlight : MonoBehaviour
 
         movementCoroutine = StartCoroutine(GetNewPosition());
         StartCoroutine(CountDownToStop());
+    }
+    private void Update()
+    {
+        if(players.Count == 0)
+        {
+            safeUI.enabled = false;
+        }
     }
 
     public static Vector3 RandomPointInBounds(Bounds bounds)
@@ -117,6 +126,8 @@ public class Spotlight : MonoBehaviour
         while (playercheck != null && safecurrent > 0f && !moving && !claimed && players.Count == 1 && playercheck.insideSpotlight && !playercheck.safeForNextRound)
         {
             safecurrent -= Time.deltaTime;
+            safeUI.enabled = true;
+            safeUI.text = $"{safecurrent.ToString("F2")}";
             yield return null;
         }
 
@@ -129,6 +140,10 @@ public class Spotlight : MonoBehaviour
             if (elimination != null)
             {
                 elimination.AddClaimed(1);
+            }
+            if(claimed)
+            {
+                safeUI.text = ("Claimed");
             }
         }
     }
