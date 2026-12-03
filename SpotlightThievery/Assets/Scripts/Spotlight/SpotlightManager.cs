@@ -9,19 +9,22 @@ public class SpotlightManager : MonoBehaviour
     [SerializeField] private float minDistanceBetweenSpotlights;
     [SerializeField] private List<Spotlight> activeSpotlights = new List<Spotlight>(); 
     private Collider floorCollider;
+    private PlayerEliminationManager eliminationManager;
     private void Awake()
     {
         if(floor != null)
         {
             floorCollider = floor.GetComponent<Collider>();
         }
+
         
     }
     private void Start()
     {
         GameObject[] initialPlayers = GameObject.FindGameObjectsWithTag("Player");
         SpawnSpotlights(initialPlayers.Length);
-
+        eliminationManager = FindAnyObjectByType<PlayerEliminationManager>();
+        eliminationManager.RefreshLists();
     }
     public void SpawnSpotlights(int activePlayerCount)
     {
