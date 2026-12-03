@@ -10,9 +10,30 @@ public class MultiplayerManager : MonoBehaviour
 
     private InputDevice[] slotDevices;
 
+    private bool useSelection;
+
     private void Start()
     {
         slotDevices = new InputDevice[players.Length];
+        useSelection = PlayerSelectionData.HasAnySelection();
+
+        if (useSelection)
+        {
+            for (int i = 0; i < players.Length; i++)
+            {
+                var device = PlayerSelectionData.Devices[i];
+
+                if (device == null)
+                {
+                    players[i].gameObject.SetActive(false);
+                    continue;
+                }
+
+                slotDevices[i] = device;
+                players[i].AssignDevice(device);
+            }
+            return;
+        }
 
         if (keyboardSlot >= 0 && keyboardSlot < players.Length && Keyboard.current != null)
         {
@@ -33,8 +54,8 @@ public class MultiplayerManager : MonoBehaviour
 
     private void Update()
     {
-        if (!allowKeyboardSwitching || Keyboard.current == null) return;
 
+        if (useSelection || !allowKeyboardSwitching || Keyboard.current == null) return;
         var kb = Keyboard.current;
 
         if (kb.tabKey.wasPressedThisFrame)

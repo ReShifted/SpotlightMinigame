@@ -2527,10 +2527,46 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4462342788123609072, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 775101547f3bdb74a9e33d6cb5604332, type: 2}
+    - target: {fileID: -3037487657076082819, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 775101547f3bdb74a9e33d6cb5604332, type: 2}
+    - target: {fileID: -2834215163338813398, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 775101547f3bdb74a9e33d6cb5604332, type: 2}
     - target: {fileID: 919132149155446097, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
       propertyPath: m_Name
       value: Curtains
       objectReference: {fileID: 0}
+    - target: {fileID: 2384923448265082993, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 775101547f3bdb74a9e33d6cb5604332, type: 2}
+    - target: {fileID: 6014684558238675576, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 775101547f3bdb74a9e33d6cb5604332, type: 2}
+    - target: {fileID: 6553235986371742678, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 775101547f3bdb74a9e33d6cb5604332, type: 2}
+    - target: {fileID: 6618160214366130160, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 775101547f3bdb74a9e33d6cb5604332, type: 2}
+    - target: {fileID: 7052659134174271167, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 775101547f3bdb74a9e33d6cb5604332, type: 2}
+    - target: {fileID: 8492515906648124345, guid: 23547263adbceef4b8dafc3bb250654f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 775101547f3bdb74a9e33d6cb5604332, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6126,7 +6162,7 @@ MonoBehaviour:
   moveActionReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   HammerSmashReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   moveAction:
-    m_Name: 
+    m_Name: Move
     m_Type: 0
     m_ExpectedControlType: 
     m_Id: 2580d237-928a-4e3f-b750-0f2d508b7773
@@ -6548,7 +6584,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1358189616178943944, guid: 9b22e66f0c31df840a2ca1e2e6dc875f, type: 3}
       propertyPath: knockbackForce
-      value: 10
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3747576507327161572, guid: 9b22e66f0c31df840a2ca1e2e6dc875f, type: 3}
       propertyPath: m_IsTrigger
@@ -9261,7 +9297,7 @@ MonoBehaviour:
   moveActionReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   HammerSmashReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   moveAction:
-    m_Name: 
+    m_Name: Move
     m_Type: 0
     m_ExpectedControlType: 
     m_Id: 684f109a-cc24-4273-9479-03f5f3cd1441
