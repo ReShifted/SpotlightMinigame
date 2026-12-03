@@ -850,7 +850,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad291becb1a40b84a8f531212418f787, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenechanger
-  scene: Game Scene 2
+  scene: PlayerCustomization
 --- !u!1 &1443235091
 GameObject:
   m_ObjectHideFlags: 0
