@@ -6709,6 +6709,7 @@ GameObject:
   - component: {fileID: 4809126998858964994}
   - component: {fileID: 1175396144914841417}
   - component: {fileID: 2325523118691582048}
+  - component: {fileID: 8972648290954300621}
   m_Layer: 0
   m_Name: Player2
   m_TagString: Player
@@ -6899,7 +6900,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1301182298994061943}
   m_Layer: 0
-  m_Name: John_blue
+  m_Name: Dave_red
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7524,6 +7525,7 @@ GameObject:
   - component: {fileID: 3334491863595837562}
   - component: {fileID: 6971688385112682272}
   - component: {fileID: 6971688385112682273}
+  - component: {fileID: 6971688385112682274}
   m_Layer: 0
   m_Name: body
   m_TagString: Untagged
@@ -7760,7 +7762,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2773673110494129534}
   m_Layer: 0
-  m_Name: Po_green
+  m_Name: Dave_red
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8578,7 +8580,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6425728305982170046}
   m_Layer: 0
-  m_Name: Peter_yellow
+  m_Name: Dave_red
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9430,6 +9432,28 @@ MonoBehaviour:
   maxAngle: 30
   stiffness: 80
   damping: 8
+--- !u!95 &6971688385112682274
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2925843257063734878}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9091d972360c0bb4786564794a43391d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &7002666122032260042
 Transform:
   m_ObjectHideFlags: 0
@@ -9479,6 +9503,7 @@ GameObject:
   - component: {fileID: 2378500281197064559}
   - component: {fileID: 6848267952339187962}
   - component: {fileID: 7272687911392581961}
+  - component: {fileID: 7272687911392581962}
   m_Layer: 0
   m_Name: Player4
   m_TagString: Player
@@ -9547,6 +9572,28 @@ MonoBehaviour:
   isHammer: 0
   HammerTime: 5
   timer: 0
+--- !u!95 &7272687911392581962
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7166520860159055239}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9091d972360c0bb4786564794a43391d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!33 &7305965730818898355
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -9730,6 +9777,7 @@ GameObject:
   - component: {fileID: 7554607565302220429}
   - component: {fileID: 7574668156218902732}
   - component: {fileID: 6154029104403696034}
+  - component: {fileID: 8490121818898605242}
   m_Layer: 0
   m_Name: Player3
   m_TagString: Player
@@ -10026,6 +10074,28 @@ MonoBehaviour:
   stunDuration: 2
   stunAudioSource: {fileID: 2069563235}
   stunClip: {fileID: 8300000, guid: 4ce0c68e7e75c214abdc264c4c2254f6, type: 3}
+--- !u!95 &8490121818898605242
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7774463132843400647}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9091d972360c0bb4786564794a43391d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8501297507994171393
 GameObject:
   m_ObjectHideFlags: 0
@@ -10099,6 +10169,28 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1620387415446757695}
   m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!95 &8972648290954300621
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620387415446757695}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9091d972360c0bb4786564794a43391d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &8978440731455578032
 Transform:
   m_ObjectHideFlags: 0
