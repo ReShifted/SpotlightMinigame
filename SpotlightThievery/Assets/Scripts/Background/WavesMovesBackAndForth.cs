@@ -25,5 +25,9 @@ public class WavesMovesBackAndForth : MonoBehaviour
         {
             goingToOne=false;
         }
+        if (goingToOne = false)
+        {
+
+        }
     }
 }
