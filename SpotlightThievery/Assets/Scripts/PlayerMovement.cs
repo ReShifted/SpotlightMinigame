@@ -11,9 +11,9 @@ public class PlayerMovement : MonoBehaviour
     public InputActionReference moveActionReference;
     public InputActionReference HammerSmashReference;
 
-    private InputActionAsset inputAsset; // this player's own copy of the asset
-    public InputAction moveAction;      // the Move action inside that copy
-    private InputAction hammerSmashAction; // the HammerSmash action inside that copy
+    private InputActionAsset inputAsset;
+    public InputAction moveAction;
+    private InputAction hammerSmashAction;
     private Rigidbody rb;
 
     public bool isStunned = false;
@@ -22,13 +22,15 @@ public class PlayerMovement : MonoBehaviour
     private float stunImmuneDuration = 3f;
     private float stunImmuneTimer = 0f;
 
+    private float boostMultiplier = 1f;
+    private float boostTimer;
+
     public AudioSource stunAudioSource;
     public AudioClip stunClip;
 
     private attack_hammer attack;
     private PickItemUp item;
 
-    //animation
     Animator anim;
 
     private void Awake()
@@ -37,7 +39,7 @@ public class PlayerMovement : MonoBehaviour
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
         inputAsset = Instantiate(moveActionReference.asset);
-        
+
         moveAction = inputAsset.FindAction(moveActionReference.action.id.ToString());
         hammerSmashAction = inputAsset.FindAction(HammerSmashReference.action.id.ToString());
 
@@ -58,7 +60,7 @@ public class PlayerMovement : MonoBehaviour
     }
     private void OnDisable()
     {
-       
+
         moveAction.Disable();
         hammerSmashAction.Disable();
     }
@@ -72,8 +74,16 @@ public class PlayerMovement : MonoBehaviour
         inputAsset.devices = new ReadOnlyArray<InputDevice>(devices);
     }
 
+    public void SpeedBoost(float multiplier, float duration)
+    {
+        boostMultiplier = multiplier;
+        boostTimer = duration;
+    }
+
     private void FixedUpdate()
     {
+        if (boostTimer > 0f) boostTimer -= Time.fixedDeltaTime;
+
         if (isStunned)
         {
             stunTimer -= Time.fixedDeltaTime;
@@ -85,7 +95,6 @@ public class PlayerMovement : MonoBehaviour
             }
 
             return;
-            //speed = slowDownSpeed;
         }
         else
         {
@@ -101,16 +110,16 @@ public class PlayerMovement : MonoBehaviour
         Vector3 movement = new Vector3(input.x, 0f, input.y);
         if (movement.magnitude > 1f)
         {
-            
+
             movement.Normalize();
 
-            
+
         }
 
 
 
 
-            Vector3 velocity = movement * speed;
+        Vector3 velocity = movement * speed * (boostTimer > 0f ? boostMultiplier : 1f);
         rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
 
         if (movement.sqrMagnitude > 0.01f)
@@ -137,7 +146,7 @@ public class PlayerMovement : MonoBehaviour
             stunImmuneTimer = Mathf.Infinity;
 
             rb.constraints = RigidbodyConstraints.FreezeAll;
-        } // if the player isn't safe for the next round, then unfreeze the player and set the speed back to default
+        }
         else
         {
             rb.constraints = RigidbodyConstraints.FreezeRotation;
