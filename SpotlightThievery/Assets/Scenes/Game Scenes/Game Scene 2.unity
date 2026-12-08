@@ -7268,6 +7268,7 @@ GameObject:
   - component: {fileID: 1175396144914841417}
   - component: {fileID: 2325523118691582048}
   - component: {fileID: 8972648290954300621}
+  - component: {fileID: 8972648290954300622}
   m_Layer: 0
   m_Name: Player2
   m_TagString: Player
@@ -10067,6 +10068,7 @@ GameObject:
   - component: {fileID: 6848267952339187962}
   - component: {fileID: 7272687911392581961}
   - component: {fileID: 7272687911392581962}
+  - component: {fileID: 7272687911392581963}
   m_Layer: 0
   m_Name: Player4
   m_TagString: Player
@@ -10157,6 +10159,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7272687911392581963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7166520860159055239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1da770ac9d44e5b4d93128900ae4fcac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Walking_anim
 --- !u!33 &7305965730818898355
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -10342,6 +10356,7 @@ GameObject:
   - component: {fileID: 7574668156218902732}
   - component: {fileID: 6154029104403696034}
   - component: {fileID: 8490121818898605242}
+  - component: {fileID: 8490121818898605243}
   m_Layer: 0
   m_Name: Player3
   m_TagString: Player
@@ -10662,6 +10677,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8490121818898605243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7774463132843400647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1da770ac9d44e5b4d93128900ae4fcac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Walking_anim
 --- !u!1 &8501297507994171393
 GameObject:
   m_ObjectHideFlags: 0
@@ -10757,6 +10784,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8972648290954300622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620387415446757695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1da770ac9d44e5b4d93128900ae4fcac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Walking_anim
 --- !u!4 &8978440731455578032
 Transform:
   m_ObjectHideFlags: 0
