@@ -863,7 +863,7 @@ MonoBehaviour:
   minSpawnInterval: 3
   randomNum: 0
   minHammers: 1
-  maxHammers: 4
+  maxHammers: 2
   spawnDelay: 2
 --- !u!1 &318794751
 GameObject:
@@ -1245,7 +1245,7 @@ MonoBehaviour:
   minSpawnInterval: 3
   randomNum: 0
   minHammers: 1
-  maxHammers: 4
+  maxHammers: 2
   spawnDelay: 1
 --- !u!1 &471959899
 GameObject:
