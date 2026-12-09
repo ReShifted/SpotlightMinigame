@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 8873017440204435883}
   - component: {fileID: 6658268509200970328}
   - component: {fileID: 9153304841922663011}
-  - component: {fileID: 6564419427345569151}
   m_Layer: 0
   m_Name: CrowBar
   m_TagString: Untagged
@@ -128,16 +127,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrowbarHit
   multiplier: 0.5
   duration: 5
---- !u!114 &6564419427345569151
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 753914830809578410}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 20ad4bb63ee4d314aa0cc4e0c4a72424, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickUpSelfDestroy
-  destroyTime: 2
