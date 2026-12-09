@@ -4,9 +4,9 @@ using UnityEngine.Rendering;
 public class HammerSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject Ground;
-    [SerializeField] private GameObject hammerPrefab;
+    [SerializeField] private GameObject PickupPrefab;
     private Bounds groundBound;
-    [SerializeField] private bool spawnHammers = true;
+    [SerializeField] private bool spawnEnable = true;
 
     
 
@@ -15,8 +15,8 @@ public class HammerSpawner : MonoBehaviour
     [SerializeField] private int minSpawnInterval = 7;
     [SerializeField] private float randomNum;
 
-    [SerializeField] private int minHammers = 1; // Minimum number of hammers allowed in the scene
-    [SerializeField] private int maxHammers = 4; // Maximum number of hammers allowed in the scene
+    [SerializeField] private int minItems = 1; // Minimum number of hammers allowed in the scene
+    [SerializeField] private int maxItems = 4; // Maximum number of hammers allowed in the scene
 
     [SerializeField] private float spawnDelay = 2f; // Delay before the first spawn
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -33,20 +33,20 @@ public class HammerSpawner : MonoBehaviour
         if (spawnDelay > 0)
             spawnDelay -= Time.deltaTime;
 
-        if (spawnHammers)
+        if (spawnEnable)
         {
             if (spawnDelay <= 0)
             {
                 SpawnHammers();
-                spawnHammers = false;
+                spawnEnable = false;
             }
         }
         if (spawnInterval <= 0)
         {
-            spawnHammers = true;
+            spawnEnable = true;
             spawnInterval = randomNum; // Reset the spawn interval to random num in range of min and max spawn interval
         }
-        if (spawnHammers == false)
+        if (spawnEnable == false)
             spawnInterval -= Time.deltaTime;
 
 
@@ -60,11 +60,11 @@ public class HammerSpawner : MonoBehaviour
     }
     private void SpawnHammers()
     {
-        for (int i = 0; i < Random.Range(minHammers,maxHammers); i++) // Spawn a random number of hammers between minHammers and maxHammers
+        for (int i = 0; i < Random.Range(minItems,maxItems); i++) // Spawn a random number of hammers between minHammers and maxHammers
         {       
             Vector3 spawnPosition = RandomPointToSpawn(groundBound);
             Vector3 targetSpawnPosition =  new Vector3(spawnPosition.x, spawnPosition.y + 0.5f, spawnPosition.z); // Adjust the y position to be above the ground
-            Instantiate(hammerPrefab, targetSpawnPosition, Quaternion.identity);
+            Instantiate(PickupPrefab, targetSpawnPosition, Quaternion.identity);
             
         }
     }
