@@ -1,41 +1,18 @@
 using UnityEngine;
-using System.Collections;
 
 public class ForceFieldPickup : MonoBehaviour
 {
-    public float forceFieldDuration = 5f;
-    public string forceFieldName = "forcefieldRadius";
+    public float duration = 5f;
 
     private void OnTriggerEnter(Collider other)
     {
         PlayerMovement player = other.GetComponentInParent<PlayerMovement>();
         if (player == null) return;
 
-        GameObject forceField = FindForceField(player);
+        ForceFieldPusher field = player.GetComponentInChildren<ForceFieldPusher>(true);
+        if (field == null) return;
 
-        forceField.SetActive(true);
-        player.StartCoroutine(DeactivateAfterDuration(forceField, forceFieldDuration));
+        field.Activate(duration);
         Destroy(gameObject);
-    }
-
-    private GameObject FindForceField(PlayerMovement player)
-    {
-        Transform[] children = player.GetComponentsInChildren<Transform>(true);
-
-        foreach (Transform child in children)
-        {
-            if (child.name == forceFieldName)
-            {
-                return child.gameObject;
-            }
-        }
-
-        return null;
-    }
-
-    private static IEnumerator DeactivateAfterDuration(GameObject forceField, float duration)
-    {
-        yield return new WaitForSeconds(duration);
-        forceField.SetActive(false);
     }
 }
