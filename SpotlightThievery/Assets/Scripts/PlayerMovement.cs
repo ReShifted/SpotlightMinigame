@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     public InputActionReference moveActionReference;
     public InputActionReference HammerSmashReference;
 
+
     private InputActionAsset inputAsset;
     public InputAction moveAction;
     private InputAction hammerSmashAction;
@@ -42,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
 
         moveAction = inputAsset.FindAction(moveActionReference.action.id.ToString());
         hammerSmashAction = inputAsset.FindAction(HammerSmashReference.action.id.ToString());
+
 
         inputAsset.devices = new ReadOnlyArray<InputDevice>(new InputDevice[0]);
         attack = GetComponent<attack_hammer>();
@@ -137,6 +139,7 @@ public class PlayerMovement : MonoBehaviour
             Debug.Log(gameObject.name + " Attack: " + hammerSmashAction.activeControl?.device.displayName);
             HammerAttack();
         }
+       
 
         if (GetComponent<TempBenPlayerboolcheck>().safeForNextRound)
         {
@@ -170,7 +173,7 @@ public class PlayerMovement : MonoBehaviour
         if (isStunned)
             return;
 
-        if (item.isHammer)
+        if (item.isHammer || item.isCrowbar)
         {
             attack.attack();
         }

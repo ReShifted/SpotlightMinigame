@@ -10,6 +10,7 @@ TagManager:
   - Hat
   - Neck
   - Body
+  - Crowbar
   layers:
   - Default
   - TransparentFX
