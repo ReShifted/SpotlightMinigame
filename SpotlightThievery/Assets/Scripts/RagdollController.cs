@@ -9,8 +9,10 @@ public class RagdollController : MonoBehaviour
     private Rigidbody rootRb;
     private Collider rootCollider;
     private Animator anim;
+
     private Rigidbody[] limbRigidbodies;
     private Collider[] limbColliders;
+    private SpringWobble[] wobbleScripts;
 
     private Vector3[] initialLocalPositions;
     private Quaternion[] initialLocalRotations;
@@ -23,6 +25,13 @@ public class RagdollController : MonoBehaviour
 
         limbRigidbodies = daveRedRoot.GetComponentsInChildren<Rigidbody>();
         limbColliders = daveRedRoot.GetComponentsInChildren<Collider>();
+        wobbleScripts = daveRedRoot.GetComponentsInChildren<SpringWobble>();
+
+        // Ensure all SpringWobble scripts track Player1's root Rigidbody, not the limb's own Rigidbody
+        foreach (SpringWobble wobble in wobbleScripts)
+        {
+            wobble.body = rootRb;
+        }
 
         // Save starting pose so limbs snap back neatly when getting up
         initialLocalPositions = new Vector3[limbRigidbodies.Length];
@@ -87,6 +96,12 @@ public class RagdollController : MonoBehaviour
         foreach (Collider col in limbColliders)
         {
             col.enabled = active;
+        }
+
+        // 4. Toggle SpringWobble scripts (after resetting limb transforms)
+        foreach (SpringWobble wobble in wobbleScripts)
+        {
+            wobble.enabled = !active;
         }
     }
 }
