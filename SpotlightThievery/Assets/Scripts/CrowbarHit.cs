@@ -10,6 +10,5 @@ public class CrowbarHit : MonoBehaviour
         var player = other.GetComponentInParent<PlayerMovement>();
         if (player == null) return;
         player.SpeedBoost(multiplier, duration);
-        Destroy(gameObject);
     }
 }
