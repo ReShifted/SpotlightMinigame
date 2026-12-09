@@ -1883,14 +1883,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HammerSpawner
   Ground: {fileID: 1410844905}
-  hammerPrefab: {fileID: 7641853094772256014, guid: 58aa104f3af27f044b6a270d9bf9af63, type: 3}
-  spawnHammers: 1
+  PickupPrefab: {fileID: 7641853094772256014, guid: 58aa104f3af27f044b6a270d9bf9af63, type: 3}
+  spawnEnable: 1
   spawnInterval: 0
   maxSpawnInterval: 10
   minSpawnInterval: 7
   randomNum: 0
-  minHammers: 1
-  maxHammers: 4
+  minItems: 1
+  maxItems: 4
   spawnDelay: 2
 --- !u!1 &629177211
 GameObject:
@@ -3457,14 +3457,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HammerSpawner
   Ground: {fileID: 1410844905}
-  hammerPrefab: {fileID: 4168255183305388347, guid: dd6cb6c8096f19744982d066adae0d9d, type: 3}
-  spawnHammers: 1
+  PickupPrefab: {fileID: 4168255183305388347, guid: dd6cb6c8096f19744982d066adae0d9d, type: 3}
+  spawnEnable: 1
   spawnInterval: 0
   maxSpawnInterval: 10
   minSpawnInterval: 7
   randomNum: 0
-  minHammers: 1
-  maxHammers: 4
+  minItems: 1
+  maxItems: 4
   spawnDelay: 2
 --- !u!1001 &1055174971
 PrefabInstance:
@@ -4476,14 +4476,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HammerSpawner
   Ground: {fileID: 1410844905}
-  hammerPrefab: {fileID: 777352735648541439, guid: f200d298c375a5844a2e17568f3b5bf5, type: 3}
-  spawnHammers: 1
+  PickupPrefab: {fileID: 777352735648541439, guid: f200d298c375a5844a2e17568f3b5bf5, type: 3}
+  spawnEnable: 1
   spawnInterval: 0
   maxSpawnInterval: 10
   minSpawnInterval: 7
   randomNum: 0
-  minHammers: 1
-  maxHammers: 4
+  minItems: 1
+  maxItems: 4
   spawnDelay: 2
 --- !u!1 &1401265111
 GameObject:
@@ -6053,14 +6053,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HammerSpawner
   Ground: {fileID: 1410844905}
-  hammerPrefab: {fileID: 2318200370614868440, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-  spawnHammers: 1
+  PickupPrefab: {fileID: 2318200370614868440, guid: 60222d468073fb2419ee14398f58e513, type: 3}
+  spawnEnable: 1
   spawnInterval: 0
   maxSpawnInterval: 10
   minSpawnInterval: 7
   randomNum: 0
-  minHammers: 1
-  maxHammers: 4
+  minItems: 1
+  maxItems: 4
   spawnDelay: 2
 --- !u!4 &1646948636
 Transform:
