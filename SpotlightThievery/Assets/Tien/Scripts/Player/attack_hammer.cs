@@ -9,7 +9,7 @@ public class attack_hammer : MonoBehaviour
     
 
     [SerializeField] private GameObject player;
-    [SerializeField] private float timer = 0.1f;
+    [SerializeField] private float timer = 0f;
     
     private PickItemUp pickItemUp;
 
