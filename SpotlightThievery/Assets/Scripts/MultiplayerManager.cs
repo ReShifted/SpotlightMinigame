@@ -12,7 +12,7 @@ public class MultiplayerManager : MonoBehaviour
 
     private bool useSelection;
 
-    private void Start()
+    private void Awake()
     {
         slotDevices = new InputDevice[players.Length];
         useSelection = PlayerSelectionData.HasAnySelection();
@@ -45,6 +45,7 @@ public class MultiplayerManager : MonoBehaviour
             AssignToFreeSlot(pad);
 
         InputSystem.onDeviceChange += OnDeviceChange;
+
     }
 
     private void OnDestroy()

@@ -39,42 +39,46 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
-        inputAsset = Instantiate(moveActionReference.asset);
+        EnsureInputInitialized();
 
-        moveAction = inputAsset.FindAction(moveActionReference.action.id.ToString());
-        hammerSmashAction = inputAsset.FindAction(HammerSmashReference.action.id.ToString());
-
-
-        inputAsset.devices = new ReadOnlyArray<InputDevice>(new InputDevice[0]);
         attack = GetComponent<attack_hammer>();
         item = GetComponent<PickItemUp>();
-
         anim = GetComponent<Animator>();
-
-
     }
 
-    private void OnEnable()
+    private void EnsureInputInitialized()
     {
-        moveAction.Enable();
-        hammerSmashAction.Enable();
+        if (inputAsset != null) return;
 
+        inputAsset = Instantiate(moveActionReference.asset);
+        moveAction = inputAsset.FindAction(moveActionReference.action.id.ToString());
+        hammerSmashAction = inputAsset.FindAction(HammerSmashReference.action.id.ToString());
+        inputAsset.devices = new ReadOnlyArray<InputDevice>(new InputDevice[0]);
     }
-    private void OnDisable()
-    {
-
-        moveAction.Disable();
-        hammerSmashAction.Disable();
-    }
-
-
-    private void OnDestroy() => Destroy(inputAsset);
 
     public void AssignDevice(InputDevice device)
     {
+        EnsureInputInitialized();
         var devices = device != null ? new InputDevice[] { device } : new InputDevice[0];
         inputAsset.devices = new ReadOnlyArray<InputDevice>(devices);
     }
+
+
+    private void OnEnable()
+    {
+        moveAction?.Enable();
+        hammerSmashAction?.Enable();
+    }
+
+    private void OnDisable()
+    {
+        moveAction?.Disable();
+        hammerSmashAction?.Disable();
+    }
+
+
+
+    private void OnDestroy() => Destroy(inputAsset);
 
     public void SpeedBoost(float multiplier, float duration)
     {

@@ -16,7 +16,7 @@ public class PlayerEliminationManager : MonoBehaviour
     [SerializeField] private float CurrentRoundIntermissionTimer;
     private bool RoundIntermissionBool = false;
 
-    private void Start()
+    private void Awake()
     {
         CurrentRoundIntermissionTimer = StartRoundIntermissionTimer;
         spotlightManager = FindAnyObjectByType<SpotlightManager>();
