@@ -22,9 +22,16 @@ public class SpotlightManager : MonoBehaviour
     private void Start()
     {
         GameObject[] initialPlayers = GameObject.FindGameObjectsWithTag("Player");
-        SpawnSpotlights(initialPlayers.Length);
+        
         eliminationManager = FindAnyObjectByType<PlayerEliminationManager>();
+        SpawnSpotlights(initialPlayers.Length);
+        Debug.Log(initialPlayers.Length);
         eliminationManager.RefreshLists();
+        
+    }
+    private void Update()
+    {
+        
     }
     public void SpawnSpotlights(int activePlayerCount)
     {

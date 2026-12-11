@@ -47,6 +47,7 @@ public class PlayerEliminationManager : MonoBehaviour
             EndRound();
             LoadNextLevel.UpdateLevelName();
         }
+        Debug.Log(players.Count);
     }
 
     public void AddClaimed(int amount)

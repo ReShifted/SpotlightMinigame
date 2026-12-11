@@ -25,7 +25,7 @@ public class attack_hammer : MonoBehaviour
     void Update()
     {
         timer -= Time.deltaTime;
-        if (timer <= 0)
+        if (timer <= 0 && hammer != null && crowBar != null)
         {
             hammer.SetActive(false);
             crowBar.SetActive(false);
