@@ -54,6 +54,7 @@ public class MultiplayerManager : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log(useSelection);
 
         if (useSelection || !allowKeyboardSwitching || Keyboard.current == null) return;
         var kb = Keyboard.current;
