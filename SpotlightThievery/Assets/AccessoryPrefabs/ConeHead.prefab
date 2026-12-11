@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c4d4dc47620b71d45bc48fc1a147ffd0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.709217
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c4d4dc47620b71d45bc48fc1a147ffd0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.6272931
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c4d4dc47620b71d45bc48fc1a147ffd0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.360232
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c4d4dc47620b71d45bc48fc1a147ffd0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -55,6 +55,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: c4d4dc47620b71d45bc48fc1a147ffd0, type: 3}
       propertyPath: m_Name
       value: ConeHead
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c4d4dc47620b71d45bc48fc1a147ffd0, type: 3}
+      propertyPath: m_TagString
+      value: Hat
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

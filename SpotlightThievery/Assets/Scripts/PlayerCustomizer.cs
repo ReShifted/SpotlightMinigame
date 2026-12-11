@@ -34,7 +34,9 @@ public class PlayerCustomizer : MonoBehaviour
             foreach (var t in GetComponentsInChildren<Transform>(true))
                 if (t.name.Equals(prefab.tag + "Point", System.StringComparison.OrdinalIgnoreCase))
                 {
-                    Instantiate(prefab, t);
+                    var acc = Instantiate(prefab, t);
+                    acc.transform.localPosition = Vector3.zero;
+                    acc.transform.localRotation = Quaternion.identity;
                     break;
                 }
         }
