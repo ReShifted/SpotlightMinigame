@@ -5,7 +5,6 @@ public class attack_hammer : MonoBehaviour
 {
     //[SerializeField] private GameObject hammerRange;
     [SerializeField] private GameObject hammer;
-    [SerializeField] private GameObject crowBar;
     
 
     [SerializeField] private GameObject player;
@@ -25,10 +24,9 @@ public class attack_hammer : MonoBehaviour
     void Update()
     {
         timer -= Time.deltaTime;
-        if (timer <= 0 && hammer != null && crowBar != null)
+        if (timer <= 0 && hammer != null)
         {
             hammer.SetActive(false);
-            crowBar.SetActive(false);
         }
     }
     public void attack()
@@ -36,11 +34,8 @@ public class attack_hammer : MonoBehaviour
         Debug.Log(gameObject.name + " is attacking | Hammer: " +hammer.name + " | ID: " + hammer.GetInstanceID(),hammer);
         //hammerRangeCollider.enabled = true;
 
-        if (pickItemUp.isCrowbar)
-        {
-            crowBar.SetActive(true);
-        }
-        else if (pickItemUp.isHammer)
+        
+        if (pickItemUp.isHammer)
         {
             hammer.SetActive(true);
         }

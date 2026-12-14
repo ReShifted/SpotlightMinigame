@@ -182,7 +182,7 @@ public class PlayerMovement : MonoBehaviour
         if (isStunned)
             return;
 
-        if (item.isHammer || item.isCrowbar)
+        if (item.isHammer)
         {
             attack.attack();
         }
