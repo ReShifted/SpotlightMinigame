@@ -7741,6 +7741,7 @@ GameObject:
   - component: {fileID: 8972648290954300621}
   - component: {fileID: 8972648290954300622}
   - component: {fileID: 8972648290954300623}
+  - component: {fileID: 8972648290954300624}
   m_Layer: 0
   m_Name: Player2
   m_TagString: Player
@@ -7768,7 +7769,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1.6533086
+  m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0.17334569, z: 0}
 --- !u!33 &1665887478877079174
@@ -8429,7 +8430,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1.7390397
+  m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0.13048017, z: 0}
 --- !u!4 &2773673110494129534
@@ -9015,7 +9016,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1.6565034
+  m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0.17174828, z: 0}
 --- !u!1 &4160549909444109790
@@ -9672,6 +9673,7 @@ GameObject:
   - component: {fileID: 9116048714996936435}
   - component: {fileID: 9116048714996936436}
   - component: {fileID: 9116048714996936437}
+  - component: {fileID: 9116048714996936438}
   m_Layer: 0
   m_Name: Player1
   m_TagString: Player
@@ -9792,7 +9794,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1.6554683
+  m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0.17226583, z: 0}
 --- !u!23 &6121060792558582419
@@ -10555,6 +10557,7 @@ GameObject:
   - component: {fileID: 7272687911392581962}
   - component: {fileID: 7272687911392581963}
   - component: {fileID: 7272687911392581964}
+  - component: {fileID: 7272687911392581965}
   m_Layer: 0
   m_Name: Player4
   m_TagString: Player
@@ -10674,6 +10677,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCustomizer
   playerIndex: 3
   rows: []
+--- !u!114 &7272687911392581965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7166520860159055239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9749bfde5e661924dbcc2b6a5dfaf8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  stunColor: {r: 1, g: 0, b: 0, a: 1}
+  useEmission: 1
+  emissionColor: {r: 2, g: 0, b: 0, a: 1}
+  stunnedYScale: 0.4
+  stunnedXScale: 1.5
+  stunnedZScale: 1.5
+  stunnedColliderHeight: 0.3
+  stunEndLift: 0.7
+  flashDuration: 0.2
 --- !u!33 &7305965730818898355
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -10862,6 +10886,7 @@ GameObject:
   - component: {fileID: 8490121818898605242}
   - component: {fileID: 8490121818898605243}
   - component: {fileID: 8490121818898605244}
+  - component: {fileID: 8490121818898605245}
   m_Layer: 0
   m_Name: Player3
   m_TagString: Player
@@ -11208,6 +11233,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCustomizer
   playerIndex: 2
   rows: []
+--- !u!114 &8490121818898605245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7774463132843400647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9749bfde5e661924dbcc2b6a5dfaf8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  stunColor: {r: 1, g: 0, b: 0, a: 1}
+  useEmission: 1
+  emissionColor: {r: 2, g: 0, b: 0, a: 1}
+  stunnedYScale: 0.4
+  stunnedXScale: 1.5
+  stunnedZScale: 1.5
+  stunnedColliderHeight: 0.3
+  stunEndLift: 0.7
+  flashDuration: 0.2
 --- !u!1 &8501297507994171393
 GameObject:
   m_ObjectHideFlags: 0
@@ -11329,6 +11375,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCustomizer
   playerIndex: 1
   rows: []
+--- !u!114 &8972648290954300624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620387415446757695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9749bfde5e661924dbcc2b6a5dfaf8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  stunColor: {r: 1, g: 0, b: 0, a: 1}
+  useEmission: 1
+  emissionColor: {r: 2, g: 0, b: 0, a: 1}
+  stunnedYScale: 0.4
+  stunnedXScale: 1.5
+  stunnedZScale: 1.5
+  stunnedColliderHeight: 0.3
+  stunEndLift: 0.7
+  flashDuration: 0.2
 --- !u!4 &8978440731455578032
 Transform:
   m_ObjectHideFlags: 0
@@ -11596,6 +11663,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCustomizer
   playerIndex: 0
   rows: []
+--- !u!114 &9116048714996936438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6047877948508109965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9749bfde5e661924dbcc2b6a5dfaf8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  stunColor: {r: 1, g: 0, b: 0, a: 1}
+  useEmission: 1
+  emissionColor: {r: 2, g: 0, b: 0, a: 1}
+  stunnedYScale: 0.4
+  stunnedXScale: 1.5
+  stunnedZScale: 1.5
+  stunnedColliderHeight: 0.3
+  stunEndLift: 0.7
+  flashDuration: 0.2
 --- !u!4 &9146322068405795743
 Transform:
   m_ObjectHideFlags: 0

@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] public float defaultSpeed = 7f;
     public InputActionReference moveActionReference;
     public InputActionReference HammerSmashReference;
+    private StunIndicator stunIndicator;
 
 
     private InputActionAsset inputAsset;
@@ -44,6 +45,7 @@ public class PlayerMovement : MonoBehaviour
         attack = GetComponent<attack_hammer>();
         item = GetComponent<PickItemUp>();
         anim = GetComponent<Animator>();
+        stunIndicator = GetComponent<StunIndicator>();
     }
 
     private void EnsureInputInitialized()
@@ -138,6 +140,9 @@ public class PlayerMovement : MonoBehaviour
     }
     private void Update()
     {
+        if (stunIndicator != null)
+            stunIndicator.SetStunned(isStunned);
+
         if (hammerSmashAction.WasPressedThisFrame())
         {
             Debug.Log(gameObject.name + " Attack: " + hammerSmashAction.activeControl?.device.displayName);
