@@ -7,9 +7,7 @@ public class PickItemUp : MonoBehaviour
     [SerializeField] private float HammerTime = 5f;
     [SerializeField] private float timer;
 
-    [SerializeField] public bool isCrowbar; // Flag to indicate if this pickup is a crowbar
-    [SerializeField] private float crowbarTime = 5f;
-    [SerializeField] private float crowbarTimer;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -20,8 +18,7 @@ public class PickItemUp : MonoBehaviour
         timer   = 0f;
          // Set the agent's radius to a smaller value
 
-        isCrowbar = false; // Initialize the flag to false
-        crowbarTimer = 0; // Set the duration for the crowbar effect
+
     }
 
     // Update is called once per frame
@@ -36,15 +33,6 @@ public class PickItemUp : MonoBehaviour
                 timer = 0f;
             }
         }
-        if (isCrowbar)
-        {
-            crowbarTimer += Time.deltaTime;
-            if (crowbarTimer >= crowbarTime)
-            {
-                isCrowbar = false;
-                crowbarTimer = 0f;
-            }
-        }
 
     }
     private void OnTriggerEnter(Collider other)
@@ -52,14 +40,9 @@ public class PickItemUp : MonoBehaviour
         if (other.CompareTag("Hammer"))
         {
             isHammer = true;
-            isCrowbar = false; // Ensure crowbar is not active when hammer is picked up
+ 
         }
-        else if (other.CompareTag("Crowbar"))
-        {
-            // Handle crowbar pickup logic here
-            isCrowbar = true;
-            isHammer = false; // Ensure hammer is not active when crowbar is picked up
-        }
+
     }
 
     public void hammerSmash()

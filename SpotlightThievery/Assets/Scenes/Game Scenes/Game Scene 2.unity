@@ -3465,63 +3465,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1535191154}
   m_SourcePrefab: {fileID: 100100000, guid: 6332a0718f30d6f4a89f2d509c6dce5b, type: 3}
---- !u!1001 &1065911272
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2318200370614868440, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_Name
-      value: Hammer
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -11.76253
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 3.22
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.71734
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2936498316828320369, guid: 60222d468073fb2419ee14398f58e513, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 60222d468073fb2419ee14398f58e513, type: 3}
 --- !u!1001 &1107773257
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7122,7 +7065,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &200436576444118550
 GameObject:
   m_ObjectHideFlags: 0
@@ -7528,7 +7471,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::attack_hammer
   hammer: {fileID: 5308603228459314018}
-  crowBar: {fileID: 0}
   player: {fileID: 1620387415446757695}
   timer: 0.1
   attackDelay: 0.1
@@ -7717,9 +7659,6 @@ MonoBehaviour:
   isHammer: 0
   HammerTime: 5
   timer: 0
-  isCrowbar: 0
-  crowbarTime: 5
-  crowbarTimer: 0
 --- !u!1 &1620387415446757695
 GameObject:
   m_ObjectHideFlags: 0
@@ -8191,9 +8130,6 @@ MonoBehaviour:
   isHammer: 0
   HammerTime: 5
   timer: 0
-  isCrowbar: 0
-  crowbarTime: 5
-  crowbarTimer: 0
 --- !u!114 &2378500281197064559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8387,6 +8323,10 @@ PrefabInstance:
     - target: {fileID: 6654949318870484632, guid: 9b22e66f0c31df840a2ca1e2e6dc875f, type: 3}
       propertyPath: m_Name
       value: HammerOnplayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 6654949318870484632, guid: 9b22e66f0c31df840a2ca1e2e6dc875f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9508,7 +9448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5376992161818190998
 Transform:
   m_ObjectHideFlags: 0
@@ -9639,7 +9579,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::attack_hammer
   hammer: {fileID: 1158932959}
-  crowBar: {fileID: 0}
   player: {fileID: 6047877948508109965}
   timer: 0.1
   attackDelay: 0.1
@@ -9874,9 +9813,6 @@ MonoBehaviour:
   isHammer: 0
   HammerTime: 5
   timer: 0
-  isCrowbar: 0
-  crowbarTime: 5
-  crowbarTimer: 0
 --- !u!54 &6180652816697085690
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10264,7 +10200,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::attack_hammer
   hammer: {fileID: 6878465230518827743}
-  crowBar: {fileID: 0}
   player: {fileID: 7166520860159055239}
   timer: 0.1
   attackDelay: 0.1
@@ -10285,7 +10220,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &6896911178994424072
 GameObject:
   m_ObjectHideFlags: 0
@@ -10623,9 +10558,6 @@ MonoBehaviour:
   isHammer: 0
   HammerTime: 5
   timer: 0
-  isCrowbar: 0
-  crowbarTime: 5
-  crowbarTimer: 0
 --- !u!95 &7272687911392581962
 Animator:
   serializedVersion: 7
@@ -10750,7 +10682,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::attack_hammer
   hammer: {fileID: 196925134010512413}
-  crowBar: {fileID: 0}
   player: {fileID: 7774463132843400647}
   timer: 0.1
   attackDelay: 0.1
@@ -11647,5 +11578,4 @@ SceneRoots:
   - {fileID: 1806013110322895771}
   - {fileID: 944349950}
   - {fileID: 220299435}
-  - {fileID: 1065911272}
   - {fileID: 319292900}
