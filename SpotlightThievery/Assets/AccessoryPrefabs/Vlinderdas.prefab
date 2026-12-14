@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vlinderdas
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 11af568b13003dc429cd0650e1ea7953, type: 3}
+      propertyPath: m_TagString
+      value: Neck
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
