@@ -3272,12 +3272,12 @@ MonoBehaviour:
   PickupPrefab: {fileID: 4168255183305388347, guid: dd6cb6c8096f19744982d066adae0d9d, type: 3}
   spawnEnable: 1
   spawnInterval: 0
-  maxSpawnInterval: 10
-  minSpawnInterval: 7
+  maxSpawnInterval: 15
+  minSpawnInterval: 5
   randomNum: 0
   minItems: 1
-  maxItems: 4
-  spawnDelay: 2
+  maxItems: 2
+  spawnDelay: 3
 --- !u!1001 &1055174971
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4229,12 +4229,12 @@ MonoBehaviour:
   PickupPrefab: {fileID: 777352735648541439, guid: f200d298c375a5844a2e17568f3b5bf5, type: 3}
   spawnEnable: 1
   spawnInterval: 0
-  maxSpawnInterval: 10
-  minSpawnInterval: 7
+  maxSpawnInterval: 5
+  minSpawnInterval: 1
   randomNum: 0
   minItems: 1
   maxItems: 4
-  spawnDelay: 2
+  spawnDelay: 1
 --- !u!1 &1401265111
 GameObject:
   m_ObjectHideFlags: 0
@@ -5748,8 +5748,8 @@ MonoBehaviour:
   minSpawnInterval: 7
   randomNum: 0
   minItems: 1
-  maxItems: 4
-  spawnDelay: 2
+  maxItems: 2
+  spawnDelay: 3
 --- !u!4 &1646948636
 Transform:
   m_ObjectHideFlags: 0
