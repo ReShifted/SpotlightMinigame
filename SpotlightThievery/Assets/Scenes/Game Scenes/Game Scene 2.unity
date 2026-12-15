@@ -2549,7 +2549,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cabf87498c9025846b82a5668b7a8526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  pushForce: 10
+  pushForce: 200
 --- !u!135 &718905965
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2921,7 +2921,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cabf87498c9025846b82a5668b7a8526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  pushForce: 10
+  pushForce: 200
 --- !u!135 &802817970
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3724,7 +3724,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cabf87498c9025846b82a5668b7a8526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  pushForce: 10
+  pushForce: 200
 --- !u!135 &1021213130
 SphereCollider:
   m_ObjectHideFlags: 0

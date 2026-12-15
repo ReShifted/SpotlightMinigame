@@ -4,11 +4,11 @@ public class ForceFieldPusher : MonoBehaviour
 {
     public float pushForce = 10f;
 
-    private PlayerMovement owner;
+
 
     private void Awake()
     {
-        owner = GetComponentInParent<PlayerMovement>();
+
         GetComponent<SphereCollider>().enabled = false;
     }
 
@@ -24,13 +24,14 @@ public class ForceFieldPusher : MonoBehaviour
         GetComponent<SphereCollider>().enabled = false;
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
+        Rigidbody playerRb = other.GetComponent<Rigidbody>();
+
         if(other.CompareTag("Player"))
         {
-            Vector3 dir = other.transform.position - transform.position;
-            dir.y = 0f;
-            other.GetComponent<Rigidbody>().AddForce(dir.normalized * pushForce, ForceMode.Impulse);
+            Vector3 pushDirection = (other.transform.position - transform.position).normalized;
+            playerRb.AddForce(pushDirection * pushForce * 3, ForceMode.Force);
         }
 
     }
