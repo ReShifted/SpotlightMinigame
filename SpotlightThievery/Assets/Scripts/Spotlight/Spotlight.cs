@@ -25,7 +25,6 @@ public class Spotlight : MonoBehaviour
 
     [SerializeField] private bool moving = true;
     public bool claimed = false;
-
     private Collider floor;
 
     private void Awake()
@@ -71,6 +70,7 @@ public class Spotlight : MonoBehaviour
         {
             safeUI.enabled = false;
         }
+
     }
 
     public static Vector3 RandomPointInBounds(Bounds bounds)
@@ -159,8 +159,10 @@ public class Spotlight : MonoBehaviour
         while (countDownToReshuffleCurrent > 0f)
         {
             if (claimed) yield break;
-
-            countDownToReshuffleCurrent -= Time.deltaTime;
+            if (players.Count != 1)
+            {
+                countDownToReshuffleCurrent -= Time.deltaTime;
+            }
             yield return null;
         }
 
