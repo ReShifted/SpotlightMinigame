@@ -8,6 +8,9 @@ public class PositionSwapper : MonoBehaviour
     public Color flashEmission = new Color(0f, 1.5f, 2f);
     public float flashDuration = 0.2f;
 
+    [SerializeField] private float TimeToDestroy = 5f;
+    [SerializeField] private float timer;
+
     private GameObject ignoredPlayer;
 
     private void OnTriggerEnter(Collider other)
@@ -81,6 +84,15 @@ public class PositionSwapper : MonoBehaviour
             mat.color = Color.Lerp(color, originalColors[i], t);
             mat.EnableKeyword("_EMISSION");
             mat.SetColor("_EmissionColor", Color.Lerp(emission, Color.black, t));
+        }
+    }
+
+    private void Update()
+    {
+        timer += Time.deltaTime;
+        if (timer >= TimeToDestroy)
+        {
+            Destroy(gameObject);
         }
     }
 }

@@ -1467,7 +1467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pushActionReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  pushForce: 9.5
+  pushForce: 20
   cooldown: 1.5
 --- !u!65 &393436411
 BoxCollider:
@@ -7079,7 +7079,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pushActionReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  pushForce: 9.5
+  pushForce: 20
   cooldown: 1.5
 --- !u!65 &1638204683
 BoxCollider:
@@ -7202,7 +7202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pushActionReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  pushForce: 9.5
+  pushForce: 20
   cooldown: 1.5
 --- !u!65 &1648916254
 BoxCollider:
@@ -8300,7 +8300,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   pushActionReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  pushForce: 9.5
+  pushForce: 20
   cooldown: 1.5
 --- !u!65 &2004864617
 BoxCollider:
