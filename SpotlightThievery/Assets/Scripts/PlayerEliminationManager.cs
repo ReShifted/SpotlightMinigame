@@ -69,7 +69,7 @@ public class PlayerEliminationManager : MonoBehaviour
         else
         {
             RoundIntermissionUI.SetActive(false);
-            CurrentRoundIntermissionTimer = 0;
+            StartRoundIntermissionTimer = 0;
         }
         if (!RoundIntermissionBool)
         {
@@ -135,7 +135,9 @@ public class PlayerEliminationManager : MonoBehaviour
             RoundIntermissionBool = false;
         StartCoroutine(countDown.StartRoundPaused());
         EndRound();
-            CurrentRoundIntermissionTimer = StartRoundIntermissionTimer;
-        
+        if (players.Count > 2)
+        {
+            StartRoundIntermissionTimer = 3;
+        }
     }
 }
