@@ -30,6 +30,8 @@ public class PlayerMovement : MonoBehaviour
     public AudioSource stunAudioSource;
     public AudioClip stunClip;
 
+    private float knockbackTimer;
+
     private attack_hammer attack;
     private PickItemUp item;
 
@@ -88,6 +90,12 @@ public class PlayerMovement : MonoBehaviour
         boostTimer = duration;
     }
 
+    public void Knockback(Vector3 force, float duration)
+    {
+        knockbackTimer = duration;
+        rb.AddForce(force, ForceMode.Impulse);
+    }
+
     private void FixedUpdate()
     {
         if (boostTimer > 0f) boostTimer -= Time.fixedDeltaTime;
@@ -114,7 +122,14 @@ public class PlayerMovement : MonoBehaviour
             stunImmuneTimer -= Time.fixedDeltaTime;
         }
 
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.fixedDeltaTime;
+            return;
+        }
+
         Vector2 input = moveAction.ReadValue<Vector2>();
+
         Vector3 movement = new Vector3(input.x, 0f, input.y);
         if (movement.magnitude > 1f)
         {
@@ -123,9 +138,6 @@ public class PlayerMovement : MonoBehaviour
 
 
         }
-
-
-
 
         Vector3 velocity = movement * speed * (boostTimer > 0f ? boostMultiplier : 1f);
         rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
@@ -172,7 +184,6 @@ public class PlayerMovement : MonoBehaviour
         {
             isStunned = true;
             stunTimer = stunDuration;
-
             if (stunAudioSource != null && stunClip != null)
                 stunAudioSource.PlayOneShot(stunClip);
         }
