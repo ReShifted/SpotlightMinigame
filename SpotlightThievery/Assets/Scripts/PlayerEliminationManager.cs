@@ -52,7 +52,6 @@ public class PlayerEliminationManager : MonoBehaviour
             EndRound();
             LoadNextLevel.UpdateLevelName();
         }
-        Debug.Log(players.Count);
     }
 
     public void AddClaimed(int amount)
@@ -122,7 +121,6 @@ public class PlayerEliminationManager : MonoBehaviour
             }
             else if (players.Count == 1)
             {
-                Debug.Log($"{players[0].name} wins the game!");
                 SceneManager.LoadScene("Win scene");
             }
         }

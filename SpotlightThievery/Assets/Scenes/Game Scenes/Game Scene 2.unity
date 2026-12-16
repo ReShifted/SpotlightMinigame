@@ -2637,7 +2637,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cabf87498c9025846b82a5668b7a8526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  pushForce: 12
+  pushForce: 7
   knockbackDuration: 0.3
   owner: {fileID: 7774463132843400647}
 --- !u!135 &718905965
@@ -3011,7 +3011,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cabf87498c9025846b82a5668b7a8526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  pushForce: 12
+  pushForce: 7
   knockbackDuration: 0.3
   owner: {fileID: 1620387415446757695}
 --- !u!135 &802817970
@@ -3870,7 +3870,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cabf87498c9025846b82a5668b7a8526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  pushForce: 12
+  pushForce: 7
   knockbackDuration: 0.3
   owner: {fileID: 7166520860159055239}
 --- !u!135 &1021213130
@@ -4458,7 +4458,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cabf87498c9025846b82a5668b7a8526, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  pushForce: 12
+  pushForce: 7
   knockbackDuration: 0.3
   owner: {fileID: 6047877948508109965}
 --- !u!135 &1119407072

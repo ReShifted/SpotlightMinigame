@@ -25,7 +25,6 @@ public class SpotlightManager : MonoBehaviour
         
         eliminationManager = FindAnyObjectByType<PlayerEliminationManager>();
         SpawnSpotlights(initialPlayers.Length);
-        Debug.Log(initialPlayers.Length);
         eliminationManager.RefreshLists();
         
     }

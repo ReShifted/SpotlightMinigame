@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PositionSwapper : MonoBehaviour
@@ -12,18 +13,29 @@ public class PositionSwapper : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
+
         if (other.gameObject == ignoredPlayer)
         {
             ignoredPlayer = null;
             return;
         }
+
+        TempBenPlayerboolcheck triggerState = other.GetComponent<TempBenPlayerboolcheck>();
+        if (triggerState != null && triggerState.safeForNextRound) return;
         GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
-        if (players.Length < 2) return;
-        GameObject randomPlayer = other.gameObject;
-        while (randomPlayer == other.gameObject)
+        List<GameObject> candidates = new List<GameObject>();
+        foreach (GameObject p in players)
         {
-            randomPlayer = players[Random.Range(0, players.Length)];
+            if (p == other.gameObject) continue;
+
+            TempBenPlayerboolcheck state = p.GetComponent<TempBenPlayerboolcheck>();
+            if (state != null && (state.safeForNextRound || state.isEliminated)) continue;
+
+            candidates.Add(p);
         }
+
+        if (candidates.Count == 0) return;
+        GameObject randomPlayer = candidates[Random.Range(0, candidates.Count)];
         Vector3 tempPosition = other.transform.position;
         other.transform.position = randomPlayer.transform.position;
         randomPlayer.transform.position = tempPosition;
