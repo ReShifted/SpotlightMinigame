@@ -5,6 +5,7 @@ public class ForceFieldPusher : MonoBehaviour
     public float pushForce = 10f;
     public float knockbackDuration = 0.3f;
 
+    public GameObject owner;
 
 
     private void Awake()

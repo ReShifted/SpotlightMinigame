@@ -478,6 +478,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoundCountDown
   countDown: 3
+  one: {fileID: 0}
+  two: {fileID: 0}
+  three: {fileID: 0}
 --- !u!1001 &141328482
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2636,6 +2639,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pushForce: 12
   knockbackDuration: 0.3
+  owner: {fileID: 7774463132843400647}
 --- !u!135 &718905965
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3009,6 +3013,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pushForce: 12
   knockbackDuration: 0.3
+  owner: {fileID: 1620387415446757695}
 --- !u!135 &802817970
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3867,6 +3872,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pushForce: 12
   knockbackDuration: 0.3
+  owner: {fileID: 7166520860159055239}
 --- !u!135 &1021213130
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -4454,6 +4460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pushForce: 12
   knockbackDuration: 0.3
+  owner: {fileID: 6047877948508109965}
 --- !u!135 &1119407072
 SphereCollider:
   m_ObjectHideFlags: 0
