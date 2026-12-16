@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20ad4bb63ee4d314aa0cc4e0c4a72424, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickUpSelfDestroy
-  destroyTime: 2
+  destroyTime: 3
 --- !u!1 &7588303708185192191
 GameObject:
   m_ObjectHideFlags: 0

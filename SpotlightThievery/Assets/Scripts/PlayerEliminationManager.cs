@@ -9,6 +9,7 @@ public class PlayerEliminationManager : MonoBehaviour
     public List<GameObject> spotlights = new List<GameObject>();
     private SpotlightManager spotlightManager;
     private LoadNextLevel LoadNextLevel;
+    private RoundCountDown countDown;
     [SerializeField] private int claimed;
     public bool AllSpotlightsClaimed = false;
     [SerializeField] private GameObject RoundIntermissionUI;
@@ -21,9 +22,13 @@ public class PlayerEliminationManager : MonoBehaviour
         CurrentRoundIntermissionTimer = StartRoundIntermissionTimer;
         spotlightManager = FindAnyObjectByType<SpotlightManager>();
         LoadNextLevel = FindAnyObjectByType<LoadNextLevel>();
+        countDown = FindAnyObjectByType<RoundCountDown>();
+    }
+    private void Start()
+    {
+        countDown.StartRoundPaused();
         
     }
-
     public void RefreshLists()
     {
         players = new List<TempBenPlayerboolcheck>(
@@ -123,19 +128,16 @@ public class PlayerEliminationManager : MonoBehaviour
         }
     }
 
-    private IEnumerator RoundIntermission()
+    public IEnumerator RoundIntermission()
     {
-        while (CurrentRoundIntermissionTimer >= 0)
-        {
-            CurrentRoundIntermissionTimer -= Time.deltaTime;
-            yield return null;
-        }
+        yield return new WaitForSecondsRealtime(StartRoundIntermissionTimer);
 
-        if (CurrentRoundIntermissionTimer <= 0)
-        {
+            yield return null;
+
             RoundIntermissionBool = false;
-            EndRound();
+        StartCoroutine(countDown.StartRoundPaused());
+        EndRound();
             CurrentRoundIntermissionTimer = StartRoundIntermissionTimer;
-        }
+        
     }
 }

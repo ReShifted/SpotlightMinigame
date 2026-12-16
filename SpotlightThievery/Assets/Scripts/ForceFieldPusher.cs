@@ -5,11 +5,11 @@ public class ForceFieldPusher : MonoBehaviour
     public float pushForce = 10f;
     public float knockbackDuration = 0.3f;
 
-    private PlayerMovement owner;
+
 
     private void Awake()
     {
-        owner = GetComponentInParent<PlayerMovement>();
+
         GetComponent<SphereCollider>().enabled = false;
     }
 
@@ -25,7 +25,7 @@ public class ForceFieldPusher : MonoBehaviour
         GetComponent<SphereCollider>().enabled = false;
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
         if (other.CompareTag("Player") && other.gameObject != owner.gameObject)
         {
