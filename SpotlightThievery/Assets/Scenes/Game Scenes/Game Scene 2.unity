@@ -404,6 +404,7 @@ GameObject:
   - component: {fileID: 139617765}
   - component: {fileID: 139617764}
   - component: {fileID: 139617766}
+  - component: {fileID: 139617767}
   m_Layer: 0
   m_Name: Player Elimination Manager
   m_TagString: Untagged
@@ -464,6 +465,19 @@ MonoBehaviour:
   LevelFour: {fileID: 1319261649}
   levelNameText: {fileID: 654443690}
   currentLevel: 1
+--- !u!114 &139617767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139617763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6ca8948ede09204c9d48a4ae6e633a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundCountDown
+  countDown: 3
 --- !u!1001 &141328482
 PrefabInstance:
   m_ObjectHideFlags: 0
