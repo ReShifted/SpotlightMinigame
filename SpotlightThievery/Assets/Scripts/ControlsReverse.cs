@@ -6,6 +6,9 @@ public class ControlsReverse : MonoBehaviour
 {
     public float reverseTime = 5f;
 
+    [SerializeField] private float TimeToDestroy = 5f;
+    [SerializeField] private float timer;
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -52,6 +55,15 @@ public class ControlsReverse : MonoBehaviour
             {
                 move.RemoveBindingOverride(i);
             }
+        }
+    }
+
+    private void Update()
+    {
+        timer += Time.deltaTime;
+        if (timer >= TimeToDestroy)
+        {
+            Destroy(gameObject);
         }
     }
 }
