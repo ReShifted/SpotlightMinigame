@@ -20,6 +20,7 @@ public class Spotlight : MonoBehaviour
     private TempBenPlayerboolcheck playercheck;
     private PlayerEliminationManager elimination;
     private SpotlightManager manager;
+    private DropSpotlight dropSpotlight;
     private Coroutine movementCoroutine;
     private Coroutine safeCoroutine;
 
@@ -57,6 +58,7 @@ public class Spotlight : MonoBehaviour
         }
 
         elimination = FindAnyObjectByType<PlayerEliminationManager>();
+        dropSpotlight = GetComponent<DropSpotlight>();
         currentPosition = transform.position;
         safecurrent = safeStart;
         countDownToReshuffleCurrent = countDownToReshuffleStart;
@@ -70,6 +72,7 @@ public class Spotlight : MonoBehaviour
         {
             safeUI.enabled = false;
         }
+        
 
     }
 
@@ -175,11 +178,17 @@ public class Spotlight : MonoBehaviour
             safeCoroutine = null;
         }
         safecurrent = safeStart;
-
+        if(countDownToReshuffleCurrent <= dropSpotlight.DropTime)
+        {
+            dropSpotlight.DropingSpotlight();
+            dropSpotlight.hasDropped = true;
+        }
+        
         currentTime = 3f;
         moving = true;
         movementCoroutine = StartCoroutine(GetNewPosition());
         StartCoroutine(CountDownToStop());
+        dropSpotlight.hasDropped = false;
     }
 
     private void CheckClaimCondition()
