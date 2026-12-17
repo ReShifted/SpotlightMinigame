@@ -13,7 +13,7 @@ public class Spotlight : MonoBehaviour
     [SerializeField] private float safeStart = 3f;
     [SerializeField] private float safecurrent;
     [SerializeField] private float countDownToReshuffleStart = 5f;
-    [SerializeField] private float countDownToReshuffleCurrent;
+    public float countDownToReshuffleCurrent;
     [SerializeField] private TMP_Text safeUI;
     public Vector3 TargetPosition => targetPosition;
 
