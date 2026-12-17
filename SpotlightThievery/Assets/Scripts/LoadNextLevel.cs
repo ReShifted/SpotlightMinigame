@@ -1,10 +1,17 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class LoadNextLevel : MonoBehaviour
 {
     [SerializeField] private int loadLevel;
     [SerializeField] private GameObject LevelOne;
+    [SerializeField] private GameObject WaveOne;
+    [SerializeField] private GameObject WaveTwo;
+    [SerializeField] private GameObject WaveThree;
+    [SerializeField] private GameObject WaveFour;
+    [SerializeField] private GameObject BigWave;
+    
     [SerializeField] private GameObject LevelTwo;
     [SerializeField] private GameObject LevelThree;
     [SerializeField] private GameObject LevelFour;
@@ -16,6 +23,12 @@ public class LoadNextLevel : MonoBehaviour
     private void Start()
     {
         LevelOne.SetActive(true);
+        WaveOne.SetActive(true);
+        WaveTwo.SetActive(true);
+        WaveThree.SetActive(true);
+        WaveFour.SetActive(true);
+        BigWave.SetActive(true);
+
         LevelTwo.SetActive(false);
         LevelThree.SetActive(false);
         LevelFour.SetActive(false); 
@@ -26,6 +39,12 @@ public class LoadNextLevel : MonoBehaviour
         loadLevel = Random.Range(0, 4);
 
         LevelOne.SetActive(false);
+        WaveOne.SetActive(false);
+        WaveTwo.SetActive(false);
+        WaveThree.SetActive(false);
+        WaveFour.SetActive(false);
+        BigWave.SetActive(false);
+
         LevelTwo.SetActive(false);
         LevelThree.SetActive(false);
         LevelFour.SetActive(false);
@@ -34,6 +53,11 @@ public class LoadNextLevel : MonoBehaviour
         {
             case 0:
                 LevelOne.SetActive(true);
+                WaveOne.SetActive(true);
+                WaveTwo.SetActive(true);
+                WaveThree.SetActive(true);
+                WaveFour.SetActive(true);
+                BigWave.SetActive (true);
                 break;
 
             case 1:
