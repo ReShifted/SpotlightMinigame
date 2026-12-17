@@ -511,6 +511,8 @@ MonoBehaviour:
   LevelFour: {fileID: 1319261649}
   levelNameText: {fileID: 654443690}
   currentLevel: 1
+  randomLevelLoad: 0
+  LoadFixedLevel: 1
 --- !u!114 &139617767
 MonoBehaviour:
   m_ObjectHideFlags: 0

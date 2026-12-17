@@ -19,6 +19,8 @@ public class LoadNextLevel : MonoBehaviour
 
     private string LevelName;
     public int currentLevel;
+    [SerializeField] private bool randomLevelLoad;
+    [SerializeField] private bool LoadFixedLevel;
 
     private void Start()
     {
@@ -36,8 +38,14 @@ public class LoadNextLevel : MonoBehaviour
 
     public void LoadRandomLevel()
     {
-        loadLevel = Random.Range(0, 4);
-
+        if (randomLevelLoad)
+        {
+            loadLevel = Random.Range(0, 4);
+        }
+        if (LoadFixedLevel)
+        {
+            loadLevel++;
+        }
         LevelOne.SetActive(false);
         WaveOne.SetActive(false);
         WaveTwo.SetActive(false);
