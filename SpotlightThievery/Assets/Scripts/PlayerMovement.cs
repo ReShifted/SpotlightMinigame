@@ -27,8 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private float boostMultiplier = 1f;
     private float boostTimer;
 
-    public AudioSource stunAudioSource;
-    public AudioClip stunClip;
+    private AudioManager audioManager;
 
     private float knockbackTimer;
 
@@ -48,6 +47,7 @@ public class PlayerMovement : MonoBehaviour
         item = GetComponent<PickItemUp>();
         anim = GetComponent<Animator>();
         stunIndicator = GetComponent<StunIndicator>();
+        audioManager = FindAnyObjectByType<AudioManager>();
     }
 
     private void EnsureInputInitialized()
@@ -184,8 +184,8 @@ public class PlayerMovement : MonoBehaviour
         {
             isStunned = true;
             stunTimer = stunDuration;
-            if (stunAudioSource != null && stunClip != null)
-                stunAudioSource.PlayOneShot(stunClip);
+            if (audioManager != null && audioManager.HammerHit != null)
+                audioManager.PlaySFX(audioManager.HammerHit);
         }
     }
     private void HammerAttack()

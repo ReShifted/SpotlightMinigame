@@ -8,10 +8,12 @@ public class RoundCountDown : MonoBehaviour
     [SerializeField] private RawImage one;
     [SerializeField] private RawImage two;
     [SerializeField] private RawImage three;
-
+    private AudioManager audioManager;
     private void Start()
     {
+        audioManager = FindAnyObjectByType<AudioManager>();
         StartCoroutine(StartRoundPaused());
+        
     }
 
     public IEnumerator StartRoundPaused()
@@ -32,17 +34,21 @@ public class RoundCountDown : MonoBehaviour
         Time.timeScale = 0f;
 
         one.enabled = true;
+        audioManager.PlaySFX(audioManager.CountDown);
         yield return new WaitForSecondsRealtime(timePerNumber);
 
         one.enabled = false;
         two.enabled = true;
+        audioManager.PlaySFX(audioManager.CountDown);
         yield return new WaitForSecondsRealtime(timePerNumber);
 
         two.enabled = false;
         three.enabled = true;
+        audioManager.PlaySFX(audioManager.CountDown);
         yield return new WaitForSecondsRealtime(timePerNumber);
 
         three.enabled = false;
         Time.timeScale = previousTimeScale;
+        audioManager.PlaySFX(audioManager.FinalCount);
     }
 }
