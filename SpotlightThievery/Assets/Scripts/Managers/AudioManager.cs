@@ -13,7 +13,9 @@ public class AudioManager : MonoBehaviour
     public AudioClip HammerHit;
     public AudioClip CountDown;
     public AudioClip FinalCount;
-
+    public AudioClip PickUpHammer;
+    public AudioClip ClaimSpotlight;
+    public AudioClip Walking;
 
     private void Start()
     {

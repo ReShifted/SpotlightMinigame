@@ -16,11 +16,13 @@ public class Spotlight : MonoBehaviour
     public float countDownToReshuffleCurrent;
     [SerializeField] private TMP_Text safeUI;
     public Vector3 TargetPosition => targetPosition;
-
+    //Scripts
     private TempBenPlayerboolcheck playercheck;
     private PlayerEliminationManager elimination;
     private SpotlightManager manager;
     private DropSpotlight dropSpotlight;
+    private AudioManager audioManager;
+
     private Coroutine movementCoroutine;
     private Coroutine safeCoroutine;
 
@@ -59,6 +61,7 @@ public class Spotlight : MonoBehaviour
 
         elimination = FindAnyObjectByType<PlayerEliminationManager>();
         dropSpotlight = GetComponent<DropSpotlight>();
+        audioManager = FindAnyObjectByType<AudioManager>();
         currentPosition = transform.position;
         safecurrent = safeStart;
         countDownToReshuffleCurrent = countDownToReshuffleStart;
@@ -148,6 +151,7 @@ public class Spotlight : MonoBehaviour
             }
             if(claimed)
             {
+                audioManager.PlaySFX(audioManager.ClaimSpotlight);
                 safeUI.text = ("Claimed");
             }
         }

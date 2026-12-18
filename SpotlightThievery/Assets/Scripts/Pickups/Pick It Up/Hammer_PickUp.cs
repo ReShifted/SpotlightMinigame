@@ -7,8 +7,11 @@ public class Hammer_PickUp : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private float timer;
     [SerializeField] private float rotationSpeed = 50f; // Rotation speed in degrees per second
+    private AudioManager audioManager;
+
     void Start()
     {
+        audioManager = FindAnyObjectByType<AudioManager>();
         timer = 0f;
     }
 
@@ -28,6 +31,7 @@ public class Hammer_PickUp : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            audioManager.PlaySFX(audioManager.PickUpHammer);
             // Destroy the pickup object after it has been collected
             Destroy(gameObject);
         }
