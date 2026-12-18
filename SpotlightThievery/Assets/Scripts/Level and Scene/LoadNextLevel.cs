@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class LoadNextLevel : MonoBehaviour
 {
-    [SerializeField] private int loadLevel;
+    public int loadLevel;
     [SerializeField] private GameObject LevelOne;
     [SerializeField] private GameObject LevelTwo;
     [SerializeField] private GameObject LevelThree;
